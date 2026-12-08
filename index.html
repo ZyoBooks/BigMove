@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>หุ้นขาขึ้นรอบใหญ่</title>
-<meta name="claude:search" content="ต้นแบบแอปสแกนหุ้นไทยตามแนวคิดหนังสือหุ้นขาขึ้นรอบใหญ่ แยกหุ้นเป็น Stage 1 ถึง 4 ตามเส้นค่าเฉลี่ย 30 สัปดาห์ (Magic line) แสดงหุ้นที่ทำจุดสูงสุดใหม่ในรอบ 200 วัน และสถานะการทนถือ หน้าตาเป็นแอปมือถือพื้นดำตัวอักษรเขียวสะท้อน มีคำเตือนสีแดงว่าเป็นข้อมูลเพื่อการศึกษาเท่านั้น ใช้ข้อมูลจำลอง">
+<meta name="claude:search" content="ต้นแบบแอปสแกนหุ้นไทยตามแนวคิดหนังสือหุ้นขาขึ้นรอบใหญ่ แยกหุ้นเป็น Stage 1 ถึง 4 ตามเส้นค่าเฉลี่ย 30 สัปดาห์ (Magic line) แสดงหุ้นที่ทำหรือใกล้ทำจุดสูงสุดใหม่ในรอบ 52 สัปดาห์ และสถานะการทนถือ หน้าตาเป็นแอปมือถือพื้นดำตัวอักษรเขียวสะท้อน มีคำเตือนสีแดงว่าเป็นข้อมูลเพื่อการศึกษาเท่านั้น ใช้ข้อมูลจำลอง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offse
 <nav class="tabs" aria-label="เมนู"><div class="wrap" role="tablist">
   <button class="tab" role="tab" data-v="stage" aria-selected="true">สแกน Stage</button>
   <button class="tab" role="tab" data-v="rs" aria-selected="false">แรงค์ RS</button>
-  <button class="tab" role="tab" data-v="high" aria-selected="false">New High</button>
+  <button class="tab" role="tab" data-v="high" aria-selected="false">52W High</button>
   <button class="tab" role="tab" data-v="hold" aria-selected="false">ทนถือ</button>
   <button class="tab" role="tab" data-v="size" aria-selected="false">ขนาดไม้</button>
   <button class="tab" role="tab" data-v="learn" aria-selected="false">วิธีอ่าน</button>
@@ -89,7 +89,10 @@ main{padding:18px 0 40px}
 .row .meta{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row svg{width:92px;height:40px;display:block}
 .badge{font-family:Kanit,sans-serif;font-weight:600;font-size:13px;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
-.pill{font-size:13px;white-space:nowrap}
+.pill{font-size:13px;white-space:nowrap}.fr{color:var(--s1);font-weight:700}
+.bs{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wb{font-family:Kanit,sans-serif;font-weight:600;font-size:12px;padding:1px 6px;border-radius:6px;white-space:nowrap;color:#fff}
+.w1{background:#9a7a00}.w2,.w3{background:#c25e00}.w4{background:#c0221d}
 .rs{font-family:Kanit,sans-serif;font-weight:600;font-size:12px;padding:1px 6px;border-radius:6px;margin-right:4px}
 .rh{background:var(--limebg);color:#0b0b0b}.rm{background:var(--line);color:var(--ink)}.rl{border:1px solid var(--line);color:var(--mut)}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
@@ -159,14 +162,19 @@ function gen(shape){
 function ma(a,k){return a.map((_,i)=>i<k-1?null:a.slice(i-k+1,i+1).reduce((s,y)=>s+y,0)/k)}
 function analyse(o){
   const p=o.p,m=ma(p,30),L=p.length-1,last=p[L],mL=m[L],slope=(mL-m[L-5])/m[L-5]*100;
-  const hi40=Math.max(...p.slice(L-40,L)),newHigh=last>=hi40;
+  const isNH=j=>j>=52&&p[j]>=Math.max(...p.slice(j-52,j));
+  const hi52=Math.max(...p.slice(L-52,L)),newHigh=isNH(L),top52=Math.max(...p.slice(L-52,L+1)),fromHi=(last/top52-1)*100;
+  let nhWk=null;for(let j=L;j>=L-4;j--)if(isNH(j)){nhWk=L-j;break}
+  let first=false,nhVol=false;
+  if(nhWk!=null){const j=L-nhWk;first=true;for(let i=j-1;i>=j-26;i--)if(isNH(i)){first=false;break}
+    const va=o.v.slice(j-10,j).reduce((a,b)=>a+b,0)/10;nhVol=o.v[j]>va*1.5}
   const vAvg=o.v.slice(L-11,L-1).reduce((s,y)=>s+y,0)/10,volOk=o.v[L]>vAvg*1.5;
   const above=last>mL,dist=(last-mL)/mL*100,prior=last>=.75*Math.max(...p);
   let st;
   if(above&&slope>1.5)st=2;else if(!above&&slope<-1.5)st=4;
   else st=prior?3:1;
   const wasAbove=p.slice(L-6,L).some((y,i)=>y>m[L-6+i]);
-  return{m,last,mL,slope,newHigh,volOk,above,dist,st,hi40,broke:!above&&wasAbove,ex:exitCheck(p,m)};
+  return{m,last,mL,slope,newHigh,volOk,above,dist,st,hi52,top52,fromHi,nhWk,first,nhVol,broke:!above&&wasAbove,ex:exitCheck(p,m)};
 }
 function exitCheck(p,m){
   const L=p.length-1,k=2,lo=[],hi=[];
@@ -199,7 +207,7 @@ function spark(s,w=92,h=40){
   return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${m.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="3 2"/><path d="${p.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>`;
 }
 const pct=x=>(x>0?'+':'')+x.toFixed(1)+'%';
-const row=(s,extra)=>`<button class="row" data-c="${esc(s.code)}"><div><h3>${esc(s.code)}</h3><div class="meta"><b class="rs r${s.rs>=80?'h':s.rs>=50?'m':'l'}">RS ${s.rs}</b> ${esc(s.sect)} · ${s.last.toFixed(2)} บ. · ${extra}</div></div>${spark(s)}<span class="badge c${s.st}">S${s.st}</span></button>`;
+const row=(s,extra)=>`<button class="row" data-c="${esc(s.code)}"><div><h3>${esc(s.code)}</h3><div class="meta"><b class="rs r${s.rs>=80?'h':s.rs>=50?'m':'l'}">RS ${s.rs}</b> ${esc(s.sect)} · ${s.last.toFixed(2)} บ. · ${extra}</div></div>${spark(s)}<span class="bs"><span class="badge c${s.st}">S${s.st}</span>${(s.st===2||s.st===3)&&s.ex.lvl?`<span class="wb w${s.ex.lvl}" title="สัญญาณเตือนระดับ ${s.ex.lvl}: ${LV[s.ex.lvl][0]}">⚠${s.ex.lvl}</span>`:''}</span></button>`;
 
 let view='stage',filt=2,q='';
 const V=document.getElementById('view');
@@ -209,7 +217,7 @@ function render(){
   if(view==='stage'){
     const cnt=[1,2,3,4].map(k=>S.filter(s=>s.st===k).length);
     const list=S.filter(s=>s.st===filt&&s.code.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.rs-a.rs);
-    V.innerHTML=`<p class="intro">แยกหุ้นตามตำแหน่งราคาเทียบกับ Magic line (เส้นค่าเฉลี่ย 30 สัปดาห์) และทิศทางของเส้น เรียงตาม RS Rank จากมากไปน้อย แตะที่หุ้นเพื่อดูว่าผ่านเกณฑ์ข้อไหน</p>
+    V.innerHTML=`<p class="intro">แยกหุ้นตามตำแหน่งราคาเทียบกับ Magic line (เส้นค่าเฉลี่ย 30 สัปดาห์) และทิศทางของเส้น เรียงตาม RS Rank จากมากไปน้อย ป้าย ⚠ คือระดับสัญญาณเตือนกระบวนท่าขายสลายอีโก้ (ดูแท็บทนถือ) แตะที่หุ้นเพื่อดูรายละเอียด</p>
     <div class="chips">${[1,2,3,4].map(k=>`<button class="chip c${k}" data-f="${k}" aria-pressed="${filt===k}"><b>${cnt[k-1]}</b><small>${SN[k].split(' ')[0]} ${k}<br>${SN[k].split(' ')[2]}</small></button>`).join('')}</div>
     <input class="search" id="q" type="search" placeholder="ค้นหาชื่อหุ้น" value="${esc(q)}" aria-label="ค้นหาชื่อหุ้น">
     <div class="list">${list.map(s=>row(s,'ห่างเส้น '+pct(s.dist))).join('')||'<p class="empty">ไม่มีหุ้นที่ตรงเงื่อนไข</p>'}</div>
@@ -221,10 +229,15 @@ function render(){
     <div class="list">${list.map(s=>row(s,s.mrs>0?'<span class="pill ok">แรงกว่าดัชนี</span>':'<span class="pill no">อ่อนกว่าดัชนี</span>')).join('')}</div>
     <p class="note">${srcNote()} · RS สูงบอกแค่ว่าที่ผ่านมาราคาแข็งแกร่ง ไม่ได้บอกว่าจะขึ้นต่อ</p>`;
   }else if(view==='high'){
-    const list=S.filter(s=>s.newHigh).sort((a,b)=>b.volOk-a.volOk);
-    V.innerHTML=`<p class="intro">หุ้นที่ราคาปิดล่าสุดสูงกว่าจุดสูงสุดในรอบ 200 วัน (ราว 40 สัปดาห์) และบอกว่าวอลุ่มสัปดาห์นี้มากกว่าค่าเฉลี่ย 10 สัปดาห์ 1.5 เท่าหรือไม่ ตามบท "ต้นเทรนด์ที่จุดสูงสุด"</p>
-    <div class="list">${list.map(s=>row(s,s.volOk?'<span class="pill ok">วอลุ่มยืนยัน</span>':'<span class="pill">วอลุ่มปกติ</span>')).join('')||'<p class="empty">สัปดาห์นี้ไม่มีหุ้นทำ New High</p>'}</div>
-    <p class="note">${srcNote()} · การทำ New High ไม่ได้หมายความว่าราคาจะขึ้นต่อ</p>`;
+    const just=S.filter(s=>s.nhWk!=null).sort((a,b)=>a.nhWk-b.nhWk||b.first-a.first||b.rs-a.rs);
+    const near=S.filter(s=>s.nhWk==null&&s.fromHi>=-5).sort((a,b)=>b.fromHi-a.fromHi);
+    const tag=s=>(s.nhWk===0?'<span class="pill ok">สัปดาห์นี้</span>':`<span class="pill">${s.nhWk} สัปดาห์ก่อน</span>`)+(s.first?' <span class="pill fr">ครั้งแรกในรอบ 6 เดือน</span>':'')+(s.nhVol?' <span class="pill ok">วอลุ่มยืนยัน</span>':'');
+    V.innerHTML=`<p class="intro">ตามบท "ต้นเทรนด์ที่จุดสูงสุด" เน้นหุ้นที่<b>เพิ่งทำ</b>จุดสูงสุดใหม่ในรอบ 52 สัปดาห์ และหุ้นที่<b>กำลังจะทำ</b> ป้าย "ครั้งแรกในรอบ 6 เดือน" คือ New High ครั้งแรกหลังจากหยุดทำมานานกว่า 26 สัปดาห์ มักเป็นจังหวะที่ราคาเพิ่งพ้นช่วงสะสม</p>
+    <h3 style="font-size:18px;margin:6px 0 8px" class="c2">เพิ่งทำ New High (ภายใน 4 สัปดาห์) <small style="color:var(--mut);font-weight:400">(${just.length})</small></h3>
+    <div class="list">${just.map(s=>row(s,tag(s))).join('')||'<p class="empty">ช่วงนี้ไม่มีหุ้นทำ New High</p>'}</div>
+    <h3 style="font-size:18px;margin:18px 0 8px" class="c1">ใกล้ทำ New High (ห่างไม่เกิน 5%) <small style="color:var(--mut);font-weight:400">(${near.length})</small></h3>
+    <div class="list">${near.map(s=>row(s,'ห่างจุดสูงสุด '+pct(s.fromHi)+' ('+s.top52.toFixed(2)+' บ.)')).join('')||'<p class="empty">ไม่มีหุ้นที่อยู่ใกล้จุดสูงสุด</p>'}</div>
+    <p class="note">${srcNote()} · ใช้ราคาปิดรายสัปดาห์ · การทำ New High ไม่ได้หมายความว่าราคาจะขึ้นต่อ</p>`;
   }else if(view==='hold'){
     const pool=S.filter(s=>s.st===2||s.st===3||s.broke);
     V.innerHTML=`<p class="intro">ตามบท "การทนรวย" ช่วงขาขึ้นราคามักยืนเหนือ Magic line ได้ตลอด หน้านี้จัดหุ้นที่อยู่ในช่วงขาขึ้นหรือแจกจ่ายตาม "กระบวนท่าขายสลายอีโก้" 4 ระดับในหนังสือ เพื่อให้เห็นว่าแต่ละตัวมีสัญญาณเตือนถึงระดับไหนแล้ว</p>
@@ -239,7 +252,7 @@ function render(){
     <div class="st c3"><h3>Stage 3 · แจกจ่าย</h3><p>หลังขาขึ้น ราคาเริ่มแกว่งรอบเส้นที่แบนลง</p></div>
     <div class="st c4"><h3>Stage 4 · ขาลง</h3><p>ราคาอยู่ใต้ Magic line และเส้นชี้ลง</p></div>
     <h3>เกณฑ์ที่ใช้คำนวณ</h3>
-    <p>Magic line = ค่าเฉลี่ยราคาปิด 30 สัปดาห์ · ความชัน = การเปลี่ยนแปลงของเส้นใน 5 สัปดาห์ (มากกว่า +1.5% ถือว่าชี้ขึ้น ต่ำกว่า −1.5% ถือว่าชี้ลง) · New High = ราคาปิดสูงกว่าจุดสูงสุด 200 วัน · วอลุ่มยืนยัน = มากกว่าค่าเฉลี่ย 10 สัปดาห์ 1.5 เท่า</p>
+    <p>Magic line = ค่าเฉลี่ยราคาปิด 30 สัปดาห์ · ความชัน = การเปลี่ยนแปลงของเส้นใน 5 สัปดาห์ (มากกว่า +1.5% ถือว่าชี้ขึ้น ต่ำกว่า −1.5% ถือว่าชี้ลง) · New High = ราคาปิดรายสัปดาห์สูงกว่าจุดสูงสุดของ 52 สัปดาห์ก่อนหน้า (เพิ่งทำ = ภายใน 4 สัปดาห์, ใกล้ทำ = ห่างไม่เกิน 5%, ครั้งแรกในรอบ 6 เดือน = ไม่เคยทำใน 26 สัปดาห์ก่อนหน้า) · ⚠1–4 ข้างป้าย Stage = ระดับสัญญาณเตือนกระบวนท่าขายสลายอีโก้ · วอลุ่มยืนยัน = มากกว่าค่าเฉลี่ย 10 สัปดาห์ 1.5 เท่า</p>
     <h3>RS Rank และเส้น RS</h3>
     <p><b>RS Rank (1–99)</b> คะแนนผลตอบแทนถ่วงน้ำหนัก 40% ของ 3 เดือนล่าสุด และ 20% ของ 6, 9, 12 เดือน แล้วจัดอันดับเทียบหุ้นทุกตัวในแอป RS 90 แปลว่าแรงกว่าหุ้นราว 90% ในกลุ่ม</p>
     <p><b>เส้น RS</b> = ราคาหุ้น ÷ ดัชนี SET ถ้าเส้นนี้อยู่เหนือค่าเฉลี่ย 52 สัปดาห์ของตัวเอง แปลว่าช่วงหลังหุ้นแรงกว่าตลาด (Mansfield RS)</p>
@@ -306,9 +319,9 @@ function renderSize(){
 
 const sheet=document.getElementById('sheet'),panel=document.getElementById('panel');let ro;
 function openSheet(s){
-  const crit=[[s.above,'ราคาอยู่เหนือ Magic line ('+pct(s.dist)+')'],[s.slope>1.5,'Magic line ชี้ขึ้น (5 สัปดาห์ '+pct(s.slope)+')'],[s.newHigh,'ราคาปิดสูงกว่าจุดสูงสุด 200 วัน ('+s.hi40.toFixed(2)+' บ.)'],[s.volOk,'วอลุ่มสัปดาห์ล่าสุดมากกว่าค่าเฉลี่ย 1.5 เท่า'],[s.rs>=70,'RS Rank '+s.rs+' (เกณฑ์ศึกษา 70 ขึ้นไป)'],[s.mrs>0,'เส้น RS เหนือค่าเฉลี่ย 52 สัปดาห์ = แรงกว่าดัชนี ('+pct(s.mrs)+')']];
+  const crit=[[s.above,'ราคาอยู่เหนือ Magic line ('+pct(s.dist)+')'],[s.slope>1.5,'Magic line ชี้ขึ้น (5 สัปดาห์ '+pct(s.slope)+')'],[s.nhWk!=null,s.nhWk!=null?'ทำ New High 52 สัปดาห์'+(s.nhWk?' เมื่อ '+s.nhWk+' สัปดาห์ก่อน':' สัปดาห์นี้')+(s.first?' (ครั้งแรกในรอบ 6 เดือน)':''):'ยังไม่ทำ New High 52 สัปดาห์ (ห่างจุดสูงสุด '+pct(s.fromHi)+')'],[s.volOk,'วอลุ่มสัปดาห์ล่าสุดมากกว่าค่าเฉลี่ย 1.5 เท่า'],[s.rs>=70,'RS Rank '+s.rs+' (เกณฑ์ศึกษา 70 ขึ้นไป)'],[s.mrs>0,'เส้น RS เหนือค่าเฉลี่ย 52 สัปดาห์ = แรงกว่าดัชนี ('+pct(s.mrs)+')']];
   const msg={1:'ราคาเคลื่อนไหวรอบเส้นที่แบนราบ เข้าลักษณะช่วงสะสมตามเกณฑ์',2:'ราคาอยู่เหนือเส้นที่ชี้ขึ้น เข้าลักษณะช่วงขาขึ้นตามเกณฑ์',3:'ราคาแกว่งรอบเส้นที่เริ่มแบนหลังขาขึ้น เข้าลักษณะช่วงแจกจ่ายตามเกณฑ์',4:'ราคาอยู่ใต้เส้นที่ชี้ลง เข้าลักษณะช่วงขาลงตามเกณฑ์'}[s.st];
-  const chs=[...CH[s.st],...(s.newHigh?CH.high:[]),...(s.st===2?CH.hold:[])].filter((c,i,a)=>a.indexOf(c)===i).slice(0,3);
+  const chs=[...CH[s.st],...(s.nhWk!=null||s.fromHi>=-5?CH.high:[]),...(s.st===2?CH.hold:[])].filter((c,i,a)=>a.indexOf(c)===i).slice(0,3);
   panel.innerHTML=`<div class="ph"><div><h2>${esc(s.code)}</h2><div class="meta" style="color:var(--mut)">${esc(s.sect)} · ราคาปิด ${s.last.toFixed(2)} บ. · ${DEMO?'ข้อมูลจำลอง':'ณ '+esc(ASOF)}</div></div><button class="x" id="cl" aria-label="ปิด">✕</button></div>
   <div class="fig"><svg id="ch" role="img" aria-label="กราฟราคารายสัปดาห์กับ Magic line"></svg></div>
   <div class="legend"><span><i style="background:var(--ink)"></i>ราคาปิดรายสัปดาห์</span><span><i style="background:var(--lime)"></i>Magic line (30 สัปดาห์)</span><span><i style="background:var(--s3)"></i>trendline</span><span><i style="background:var(--s4)"></i>neckline</span></div>
@@ -326,7 +339,7 @@ function openSheet(s){
   const svg=document.getElementById('ch');
   const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,p=s.p.slice(-70),m=s.m.slice(-70),vals=[...p,...m.filter(y=>y!=null)],lo=Math.min(...vals),hi=Math.max(...vals),pad=12,X=i=>pad+i/(p.length-1)*(W-pad*2),Y=y=>H-pad-(y-lo)/(hi-lo||1)*(H-pad*2-14);
     const path=a=>a.map((y,i)=>y==null?'':((i&&a[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1))).join('');
-    svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${Y(s.hi40)}" y2="${Y(s.hi40)}" stroke="var(--mut)" stroke-dasharray="2 4"/><text x="${pad}" y="${Y(s.hi40)-5}" fill="var(--mut)" font-size="12">สูงสุด 200 วัน</text>${(()=>{const o=s.p.length-p.length,L=s.p.length-1,e=s.ex;let t='';if(e.tl&&e.tl.a>=o)t+=`<line x1="${X(e.tl.a-o)}" y1="${Y(s.p[e.tl.a])}" x2="${X(L-o)}" y2="${Y(e.tl.at(L))}" stroke="var(--s3)" stroke-width="1.8" stroke-dasharray="6 4"/>`;if(e.neckI!=null&&e.neckI>=o)t+=`<line x1="${X(e.neckI-o)}" y1="${Y(e.neck)}" x2="${X(L-o)}" y2="${Y(e.neck)}" stroke="var(--s4)" stroke-width="1.8" stroke-dasharray="2 3"/>`;return t})()}<path d="${path(m)}" fill="none" stroke="var(--lime)" stroke-width="2.5"/><path d="${path(p)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(p.length-1)}" cy="${Y(p[p.length-1])}" r="4" fill="var(--ink)"/>`};
+    svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${Y(s.top52)}" y2="${Y(s.top52)}" stroke="var(--mut)" stroke-dasharray="2 4"/><text x="${pad}" y="${Y(s.top52)-5}" fill="var(--mut)" font-size="12">สูงสุด 52 สัปดาห์</text>${(()=>{const o=s.p.length-p.length,L=s.p.length-1,e=s.ex;let t='';if(e.tl&&e.tl.a>=o)t+=`<line x1="${X(e.tl.a-o)}" y1="${Y(s.p[e.tl.a])}" x2="${X(L-o)}" y2="${Y(e.tl.at(L))}" stroke="var(--s3)" stroke-width="1.8" stroke-dasharray="6 4"/>`;if(e.neckI!=null&&e.neckI>=o)t+=`<line x1="${X(e.neckI-o)}" y1="${Y(e.neck)}" x2="${X(L-o)}" y2="${Y(e.neck)}" stroke="var(--s4)" stroke-width="1.8" stroke-dasharray="2 3"/>`;return t})()}<path d="${path(m)}" fill="none" stroke="var(--lime)" stroke-width="2.5"/><path d="${path(p)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(p.length-1)}" cy="${Y(p[p.length-1])}" r="4" fill="var(--ink)"/>`};
   ro=new ResizeObserver(draw);ro.observe(svg);
   document.getElementById('tosize').onclick=()=>{C.code=s.code;C.entry=s.last;C.stop=s.ex.neck!=null&&s.ex.neck<s.last?s.ex.neck:+(s.last*.92).toFixed(2);closeSheet();view='size';render();scrollTo({top:document.querySelector('.tabs').offsetTop})};
   document.getElementById('cl').onclick=closeSheet;document.getElementById('cl').focus();
