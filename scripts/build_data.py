@@ -74,11 +74,15 @@ def main():
         if df is None:
             print(f"ดัชนี {sym}: ไม่มีข้อมูล")
             continue
-        s = weekly(df)[0].reindex(weeks).ffill().bfill()
-        if s.notna().all():
-            idx, idx_name = s, name
-            print(f"ใช้ดัชนี {sym}")
-            break
+        raw = weekly(df)[0].reindex(weeks)
+        have = int(raw.notna().sum())
+        # ต้องมีข้อมูลจริงอย่างน้อย 90% ของสัปดาห์ ไม่ใช่แค่ราคาล่าสุดจุดเดียวแล้วเติมซ้ำ
+        if have < len(weeks) * 0.9 or raw.nunique() < 10:
+            print(f"ดัชนี {sym}: มีข้อมูลแค่ {have}/{len(weeks)} สัปดาห์ ไม่ใช้")
+            continue
+        idx, idx_name = raw.ffill().bfill(), name
+        print(f"ใช้ดัชนี {sym} ({have}/{len(weeks)} สัปดาห์)")
+        break
     if idx is None:
         # สำรอง: ดัชนีเฉลี่ยเท่ากันของหุ้นทุกตัวในแอป เริ่มที่ 100
         rets = panel.pct_change().mean(axis=1).fillna(0)
@@ -91,6 +95,11 @@ def main():
         v = vols[code].reindex(weeks).fillna(0)
         ok = c.notna()
         if ok.sum() < MIN_WEEKS or not ok.iloc[-1]:
+            skipped.append(code)
+            continue
+        # ข้ามหุ้นที่ข้อมูลหยุดอัปเดต (วอลุ่ม 0 ทั้ง 4 สัปดาห์ล่าสุด เช่น ถูกพักการซื้อขาย หรือ Yahoo ไม่อัปเดต)
+        if v[ok].tail(4).sum() == 0:
+            print(f"  {code}: ข้อมูลหยุดอัปเดต (วอลุ่ม 0 สี่สัปดาห์ล่าสุด) ข้าม")
             skipped.append(code)
             continue
         c, v = c[ok], v[ok]
