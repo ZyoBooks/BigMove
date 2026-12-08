@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หุ้นขาขึ้นรอบใหญ่</title>
+<meta name="claude:search" content="ต้นแบบแอปสแกนหุ้นไทยตามแนวคิดหนังสือหุ้นขาขึ้นรอบใหญ่ แยกหุ้นเป็น Stage 1 ถึง 4 ตามเส้นค่าเฉลี่ย 30 สัปดาห์ (Magic line) แสดงหุ้นที่ทำจุดสูงสุดใหม่ในรอบ 200 วัน และสถานะการทนถือ หน้าตาเป็นแอปมือถือพื้นดำตัวอักษรเขียวสะท้อน มีคำเตือนสีแดงว่าเป็นข้อมูลเพื่อการศึกษาเท่านั้น ใช้ข้อมูลจำลอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ครูที่ใจเย็น ชัดเจน ไม่ชี้นำ — เครื่องมือเรียนรู้ ไม่ใช่ห้องค้า
+   IDEA: ปกหนังสือ "หุ้นขาขึ้นรอบใหญ่" ที่กลายเป็นแอป — พื้นดำ เส้นกราฟขาว ตัวหนังสือเขียวสะท้อน
+   PICTURE: ตัวสแกนเนอร์เองคือภาพ — แถบ Stage 1–4 และรายการหุ้นพร้อมกราฟจิ๋วกับ Magic line
+   COLOUR and TYPE: ดำ #0b0b0b, เขียวสะท้อน #a6e22e, ขาว; แดง #e0201b เฉพาะคำเตือน; Kanit 800 + Sarabun
+   LAYOUT: คอลัมน์เดียวแบบแอปมือถือ กว้างสุด 720px คำเตือนบนสุด แท็บ แล้วรายการ */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f0,#0b0b0b);--card:light-dark(#fff,#161616);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#e2e2dc,#2a2a2a);--lime:light-dark(#4f8a00,#a6e22e);--limebg:#a6e22e;--red:#e0201b;--s1:light-dark(#8a6d00,#e8c547);--s2:light-dark(#2f7a00,#a6e22e);--s3:light-dark(#b35a00,#ff9f43);--s4:light-dark(#c0221d,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Kanit,Sarabun,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.warn{background:var(--red);color:#fff;padding:18px 0 16px;border-bottom:4px solid #8f0f0b}
+.warn h2{font-size:clamp(22px,5.5vw,30px);font-weight:800;margin-bottom:6px}
+.warn p{margin:0;font-size:15.5px;line-height:1.5}
+</style>
+<section class="warn" role="alert">
+  <div class="wrap">
+    <h2>⚠ เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</h2>
+    <p>ข้อมูลในแอปนี้คำนวณอัตโนมัติจากเกณฑ์ทางเทคนิคตามแนวคิดในหนังสือ "หุ้นขาขึ้นรอบใหญ่" ไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหลักทรัพย์ใด ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. และไม่รับผิดชอบต่อผลการลงทุนของผู้ใช้ การลงทุนมีความเสี่ยง โปรดศึกษาและตัดสินใจด้วยตนเอง</p>
+  </div>
+</section>
+
+<style>
+.hero{background:#0b0b0b;color:#f2f2f2;padding:22px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(36px,10vw,52px);font-weight:800;color:var(--limebg);letter-spacing:-.5px}
+.hero .sub{color:#bdbdbd;margin:6px 0 0;font-size:15px}
+.hero svg{display:block;width:100%;height:120px;margin-top:8px}
+.demo{display:inline-block;margin-top:10px;font-size:13px;background:#2a2a2a;color:#e8e8e8;padding:3px 10px;border-radius:999px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>หุ้นขาขึ้นรอบใหญ่</h1>
+    <p class="sub">สแกนหุ้นไทยตามวัฏจักรราคา 4 Stage · ห้องเรียนคู่หนังสือ</p>
+    <span class="demo" id="dm">ต้นแบบ · ข้อมูลจำลองทั้งหมด ไม่ใช่ราคาหุ้นจริง</span>
+  </div>
+  <svg viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L40 104 L70 92 L100 106 L130 96 L160 104 L190 90 L230 98 L270 52 L300 70 L330 38 L360 54 L400 14 L430 30 L460 18 L490 32 L520 26 L550 50 L580 44 L620 84 L650 72 L720 116" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 96 C120 112 200 104 260 84 S380 20 460 22 S560 40 720 112" fill="none" stroke="#a6e22e" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="#8a8a8a" font-size="13" font-family="Kanit,sans-serif"><text x="70" y="22">สะสม</text><text x="250" y="22">ขาขึ้น</text><text x="470" y="62">แจกจ่าย</text><text x="640" y="40">ขาลง</text></g>
+  </svg>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:1 0 auto;min-height:48px;padding:0 12px;border:0;background:none;font-family:Kanit,sans-serif;font-weight:600;font-size:15px;color:var(--mut);border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
+</style>
+<nav class="tabs" aria-label="เมนู"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-v="stage" aria-selected="true">สแกน Stage</button>
+  <button class="tab" role="tab" data-v="rs" aria-selected="false">แรงค์ RS</button>
+  <button class="tab" role="tab" data-v="high" aria-selected="false">New High</button>
+  <button class="tab" role="tab" data-v="hold" aria-selected="false">ทนถือ</button>
+  <button class="tab" role="tab" data-v="size" aria-selected="false">ขนาดไม้</button>
+  <button class="tab" role="tab" data-v="learn" aria-selected="false">วิธีอ่าน</button>
+</div></nav>
+
+<style>
+main{padding:18px 0 40px}
+.intro{color:var(--mut);font-size:15px;margin:0 0 14px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.chip{min-height:64px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px;text-align:center;line-height:1.2}
+.chip b{display:block;font-family:Kanit,sans-serif;font-size:22px}
+.chip small{font-size:13px;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:currentColor}
+.c1{color:var(--s1)}.c2{color:var(--s2)}.c3{color:var(--s3)}.c4{color:var(--s4)}
+.search{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;align-items:center;gap:10px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:64px}
+.row h3{font-size:17px}
+.row .meta{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row svg{width:92px;height:40px;display:block}
+.badge{font-family:Kanit,sans-serif;font-weight:600;font-size:13px;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.pill{font-size:13px;white-space:nowrap}
+.rs{font-family:Kanit,sans-serif;font-weight:600;font-size:12px;padding:1px 6px;border-radius:6px;margin-right:4px}
+.rh{background:var(--limebg);color:#0b0b0b}.rm{background:var(--line);color:var(--ink)}.rl{border:1px solid var(--line);color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.learn h3{font-size:20px;margin:20px 0 6px}.learn p{margin:0 0 8px}
+.learn .st{border-left:4px solid currentColor;padding:2px 0 2px 12px;margin:10px 0}
+.learn .st p{color:var(--ink)}
+.book{display:block;margin-top:22px;background:#0b0b0b;color:var(--limebg);border-radius:14px;padding:18px;text-decoration:none;font-family:Kanit,sans-serif;font-size:19px}
+.book small{display:block;color:#bdbdbd;font-family:Sarabun,sans-serif;font-size:14px}
+</style>
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px 28px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph h2{font-size:30px}
+.x{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:50%;font-size:20px}
+.fig{position:relative;height:220px;margin:12px 0;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+.crit{list-style:none;padding:0;margin:10px 0}
+.crit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ok{color:var(--s2);font-weight:700}.no{color:var(--s4);font-weight:700}
+.status{background:var(--card);border:2px solid currentColor;border-radius:12px;padding:12px;margin:12px 0}
+.status b{font-family:Kanit,sans-serif;font-size:18px;display:block}
+.status span{color:var(--ink);font-size:15px}
+.read{display:block;min-height:48px;padding:12px 14px;border-radius:12px;background:#0b0b0b;color:var(--limebg);text-decoration:none;font-family:Kanit,sans-serif;margin-top:8px}
+.mini{font-size:13px;color:var(--red);margin-top:14px;font-weight:600}
+.gate .panel{border-radius:18px;margin:16px;max-width:520px}
+.gate .sheet{align-items:center}
+.gate h2{color:var(--red);font-size:24px;margin-bottom:8px}
+.accept{width:100%;min-height:50px;margin-top:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:Kanit,sans-serif;font-size:17px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="รายละเอียดหุ้น"><div class="panel" id="panel"></div></div>
+<div class="sheet" id="gate" role="dialog" aria-modal="true" aria-label="ข้อตกลงก่อนใช้งาน" style="align-items:center"><div class="panel" style="border-radius:18px;margin:16px;max-width:520px">
+  <h2 style="color:var(--red);font-size:24px;margin-bottom:8px">ก่อนเริ่มใช้งาน</h2>
+  <p>แอปนี้เป็น<b>เครื่องมือประกอบการศึกษา</b>แนวคิดในหนังสือ "หุ้นขาขึ้นรอบใหญ่" เท่านั้น</p>
+  <p>สถานะ Stage และผลสแกนทุกอย่างคำนวณจากสูตรอัตโนมัติ <b>ไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหุ้นตัวใด</b> ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. และไม่รับผิดชอบต่อผลการลงทุนของผู้ใช้</p>
+  <button class="accept" id="acc">ฉันเข้าใจและยอมรับ</button>
+</div></div>
+
+<script>
+{
+const CH={1:['Bottom Patterns','การสะสมในช่วงต้นของขาขึ้น'],2:['จุดซื้อระหว่างขาขึ้น','The line of least resistance'],3:['Take Profit','Stop Loss'],4:['Stop Loss','วัฏจักรราคาหุ้น'],high:['ต้นเทรนด์ที่จุดสูงสุด','Bottom Patterns'],hold:['การทนรวย','Stop Loss']};
+const SN={1:'Stage 1 สะสม',2:'Stage 2 ขาขึ้น',3:'Stage 3 แจกจ่าย',4:'Stage 4 ขาลง'};
+const SECT=['พลังงาน','ธนาคาร','ค้าปลีก','อสังหาฯ','อาหาร','เทคโนโลยี','การแพทย์','ขนส่ง','ท่องเที่ยว','วัสดุก่อสร้าง','สื่อสาร','อิเล็กทรอนิกส์'];
+const SHAPES=['base','breakout','trend','trend','top','down','base','breakout','trend','top','down','dip','trend','base','down','breakout','trend','dip'];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+function gen(shape){
+  const n=90,p=[];let x=20+rnd()*60;const v=[];
+  for(let i=0;i<n;i++){
+    const t=i/n;let d=0;
+    if(shape==='base')d=t<.4?-.016:(rnd()-.5)*.004;
+    if(shape==='breakout')d=t<.75?(t<.3?-.01:.0003):(i>n-3?.05:.012);
+    if(shape==='trend')d=t<.3?-.004:.011;
+    if(shape==='dip')d=t<.3?-.004:(t<.95?.012:-.035);
+    if(shape==='top')d=t<.2?0:(t<.6?.014:-.0005);
+    if(shape==='down')d=t<.35?.012:(t<.55?0:-.013);
+    x*=1+d+(rnd()-.5)*.045;p.push(+x.toFixed(2));
+    const big=(shape==='breakout'&&i>=n-2);v.push(Math.round((big?2.4:1)*(60+rnd()*60)));
+  }
+  return{p,v};
+}
+function ma(a,k){return a.map((_,i)=>i<k-1?null:a.slice(i-k+1,i+1).reduce((s,y)=>s+y,0)/k)}
+function analyse(o){
+  const p=o.p,m=ma(p,30),L=p.length-1,last=p[L],mL=m[L],slope=(mL-m[L-5])/m[L-5]*100;
+  const hi40=Math.max(...p.slice(L-40,L)),newHigh=last>=hi40;
+  const vAvg=o.v.slice(L-11,L-1).reduce((s,y)=>s+y,0)/10,volOk=o.v[L]>vAvg*1.5;
+  const above=last>mL,dist=(last-mL)/mL*100,prior=last>=.75*Math.max(...p);
+  let st;
+  if(above&&slope>1.5)st=2;else if(!above&&slope<-1.5)st=4;
+  else st=prior?3:1;
+  const wasAbove=p.slice(L-6,L).some((y,i)=>y>m[L-6+i]);
+  return{m,last,mL,slope,newHigh,volOk,above,dist,st,hi40,broke:!above&&wasAbove,ex:exitCheck(p,m)};
+}
+function exitCheck(p,m){
+  const L=p.length-1,k=2,lo=[],hi=[];
+  for(let i=Math.max(k,L-45);i<=L-k;i++){const w=p.slice(i-k,i+k+1);if(p[i]===Math.min(...w))lo.push(i);if(p[i]===Math.max(...w))hi.push(i)}
+  let tl=null;
+  for(let j=lo.length-1;j>0;j--){const a=lo[j-1],b=lo[j];if(p[a]<p[b]){tl={a,b,sl:(p[b]-p[a])/(b-a)};tl.at=i=>p[a]+tl.sl*(i-a);break}}
+  const neckI=lo.length?lo[lo.length-1]:null,neck=neckI==null?null:p[neckI];
+  const hL=hi[hi.length-1],hP=hi[hi.length-2],lowerHigh=hi.length>1&&hL>neckI&&p[hL]<p[hP];
+  const t1=!!tl&&p[L]<tl.at(L),t2=neck!=null&&p[L]<neck,t3=t2&&lowerHigh,t4=p[L]<m[L];
+  return{tl,neckI,neck,t1,t2,t3,t4,lvl:t4?4:t3?3:t2?2:t1?1:0};
+}
+const LV=[['ยังไม่มีสัญญาณเตือน','c2'],['ระดับ 1 · หลุด trendline','c1'],['ระดับ 2 · หลุด neckline','c3'],['ระดับ 3 · ยืนยันกลับตัว','c3'],['ระดับ 4 · หลุด Magic line','c4']];
+function rsCalc(s,ix){
+  const n=Math.min(s.p.length,ix.length),p=s.p.slice(-n),I=ix.slice(-n),r=p.map((y,i)=>y/I[i]),rm=ma(r,52),L=n-1;
+  const ret=(a,k)=>a[L]/a[Math.max(0,L-k)]-1;
+  s.score=.4*ret(p,13)+.2*ret(p,26)+.2*ret(p,39)+.2*ret(p,52);
+  s.mrs=rm[L]?(r[L]/rm[L]-1)*100:0;s.rsUp=r[L]>r[Math.max(0,L-4)];s.vsIdx=(ret(p,52)-ret(I,52))*100;
+}
+function build(raw,ix){
+  const out=raw.filter(o=>o.p&&o.p.length>=60).map(o=>({...o,...analyse(o)}));out.forEach(s=>rsCalc(s,ix));
+  [...out].sort((a,b)=>a.score-b.score).forEach((s,i,a)=>s.rs=Math.max(1,Math.min(99,Math.round((i+1)/a.length*99))));
+  return out;
+}
+const IX=(()=>{let x=1400;const a=[];for(let i=0;i<90;i++){x*=1+.0015+(rnd()-.5)*.03;a.push(+x.toFixed(2))}return a})();
+let S=build(SHAPES.map((sh,i)=>({code:'DEMO-'+String.fromCharCode(65+i),sect:SECT[i%SECT.length],...gen(sh)})),IX),DEMO=true,IXNAME='SET (จำลอง)',ASOF='';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function spark(s,w=92,h=40){
+  const p=s.p.slice(-52),m=s.m.slice(-52),lo=Math.min(...p,...m),hi=Math.max(...p,...m),X=i=>i/(p.length-1)*w,Y=y=>h-3-(y-lo)/(hi-lo||1)*(h-6);
+  return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${m.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="3 2"/><path d="${p.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>`;
+}
+const pct=x=>(x>0?'+':'')+x.toFixed(1)+'%';
+const row=(s,extra)=>`<button class="row" data-c="${esc(s.code)}"><div><h3>${esc(s.code)}</h3><div class="meta"><b class="rs r${s.rs>=80?'h':s.rs>=50?'m':'l'}">RS ${s.rs}</b> ${esc(s.sect)} · ${s.last.toFixed(2)} บ. · ${extra}</div></div>${spark(s)}<span class="badge c${s.st}">S${s.st}</span></button>`;
+
+let view='stage',filt=2,q='';
+const V=document.getElementById('view');
+const srcNote=()=>DEMO?`ข้อมูลจำลอง ${S.length} ตัว เพื่อแสดงหน้าตาแอป ไม่ใช่ราคาจริง`:`ข้อมูลราคาปิดรายสัปดาห์ ${S.length} ตัว ณ ${esc(ASOF)} · อาจล่าช้าหรือคลาดเคลื่อนได้`;
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  if(view==='stage'){
+    const cnt=[1,2,3,4].map(k=>S.filter(s=>s.st===k).length);
+    const list=S.filter(s=>s.st===filt&&s.code.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.rs-a.rs);
+    V.innerHTML=`<p class="intro">แยกหุ้นตามตำแหน่งราคาเทียบกับ Magic line (เส้นค่าเฉลี่ย 30 สัปดาห์) และทิศทางของเส้น เรียงตาม RS Rank จากมากไปน้อย แตะที่หุ้นเพื่อดูว่าผ่านเกณฑ์ข้อไหน</p>
+    <div class="chips">${[1,2,3,4].map(k=>`<button class="chip c${k}" data-f="${k}" aria-pressed="${filt===k}"><b>${cnt[k-1]}</b><small>${SN[k].split(' ')[0]} ${k}<br>${SN[k].split(' ')[2]}</small></button>`).join('')}</div>
+    <input class="search" id="q" type="search" placeholder="ค้นหาชื่อหุ้น" value="${esc(q)}" aria-label="ค้นหาชื่อหุ้น">
+    <div class="list">${list.map(s=>row(s,'ห่างเส้น '+pct(s.dist))).join('')||'<p class="empty">ไม่มีหุ้นที่ตรงเงื่อนไข</p>'}</div>
+    <p class="note">${srcNote()}</p>`;
+    const qi=document.getElementById('q');qi.oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)};
+  }else if(view==='rs'){
+    const list=[...S].sort((a,b)=>b.rs-a.rs);
+    V.innerHTML=`<p class="intro">จัดอันดับความแข็งแกร่งของราคาเทียบกับหุ้นทุกตัวในแอป (1–99) ถ่วงน้ำหนักผลตอบแทน 3 เดือนมากที่สุด แล้วตามด้วย 6, 9 และ 12 เดือน ส่วน "เส้น RS" บอกว่าหุ้นแรงกว่าดัชนี ${esc(IXNAME)} หรือไม่ ตามแนวคิด Mansfield RS ของ Stan Weinstein</p>
+    <div class="list">${list.map(s=>row(s,s.mrs>0?'<span class="pill ok">แรงกว่าดัชนี</span>':'<span class="pill no">อ่อนกว่าดัชนี</span>')).join('')}</div>
+    <p class="note">${srcNote()} · RS สูงบอกแค่ว่าที่ผ่านมาราคาแข็งแกร่ง ไม่ได้บอกว่าจะขึ้นต่อ</p>`;
+  }else if(view==='high'){
+    const list=S.filter(s=>s.newHigh).sort((a,b)=>b.volOk-a.volOk);
+    V.innerHTML=`<p class="intro">หุ้นที่ราคาปิดล่าสุดสูงกว่าจุดสูงสุดในรอบ 200 วัน (ราว 40 สัปดาห์) และบอกว่าวอลุ่มสัปดาห์นี้มากกว่าค่าเฉลี่ย 10 สัปดาห์ 1.5 เท่าหรือไม่ ตามบท "ต้นเทรนด์ที่จุดสูงสุด"</p>
+    <div class="list">${list.map(s=>row(s,s.volOk?'<span class="pill ok">วอลุ่มยืนยัน</span>':'<span class="pill">วอลุ่มปกติ</span>')).join('')||'<p class="empty">สัปดาห์นี้ไม่มีหุ้นทำ New High</p>'}</div>
+    <p class="note">${srcNote()} · การทำ New High ไม่ได้หมายความว่าราคาจะขึ้นต่อ</p>`;
+  }else if(view==='hold'){
+    const pool=S.filter(s=>s.st===2||s.st===3||s.broke);
+    V.innerHTML=`<p class="intro">ตามบท "การทนรวย" ช่วงขาขึ้นราคามักยืนเหนือ Magic line ได้ตลอด หน้านี้จัดหุ้นที่อยู่ในช่วงขาขึ้นหรือแจกจ่ายตาม "กระบวนท่าขายสลายอีโก้" 4 ระดับในหนังสือ เพื่อให้เห็นว่าแต่ละตัวมีสัญญาณเตือนถึงระดับไหนแล้ว</p>
+    ${[0,1,2,3,4].map(l=>{const g=pool.filter(s=>s.ex.lvl===l).sort((a,b)=>a.dist-b.dist);return g.length?`<h3 style="font-size:18px;margin:16px 0 8px" class="${LV[l][1]}">${LV[l][0]} <small style="color:var(--mut);font-weight:400">(${g.length})</small></h3><div class="list">${g.map(s=>row(s,(s.above?'เหนือ':'ใต้')+'เส้น '+pct(s.dist))).join('')}</div>`:''}).join('')}
+    <p class="note">${srcNote()} · ระดับเตือนเป็นการคำนวณจากราคาปิดรายสัปดาห์ ไม่ใช่สัญญาณให้ถือต่อหรือขาย</p>`;
+  }else if(view==='size'){
+    renderSize();
+  }else{
+    V.innerHTML=`<div class="learn"><p class="intro">วัฏจักรราคาหุ้นมี 4 ช่วง แอปนี้ใช้เกณฑ์ง่ายๆ จากหนังสือเพื่อแยกแต่ละช่วง ให้คุณฝึกดูกราฟเองได้</p>
+    <div class="st c1"><h3>Stage 1 · สะสม</h3><p>ราคาวิ่งออกข้างรอบ Magic line ที่เริ่มแบนราบ หลังผ่านช่วงขาลงมา</p></div>
+    <div class="st c2"><h3>Stage 2 · ขาขึ้น</h3><p>ราคาอยู่เหนือ Magic line และเส้นชี้ขึ้น ช่วงที่หนังสือเน้นมากที่สุด</p></div>
+    <div class="st c3"><h3>Stage 3 · แจกจ่าย</h3><p>หลังขาขึ้น ราคาเริ่มแกว่งรอบเส้นที่แบนลง</p></div>
+    <div class="st c4"><h3>Stage 4 · ขาลง</h3><p>ราคาอยู่ใต้ Magic line และเส้นชี้ลง</p></div>
+    <h3>เกณฑ์ที่ใช้คำนวณ</h3>
+    <p>Magic line = ค่าเฉลี่ยราคาปิด 30 สัปดาห์ · ความชัน = การเปลี่ยนแปลงของเส้นใน 5 สัปดาห์ (มากกว่า +1.5% ถือว่าชี้ขึ้น ต่ำกว่า −1.5% ถือว่าชี้ลง) · New High = ราคาปิดสูงกว่าจุดสูงสุด 200 วัน · วอลุ่มยืนยัน = มากกว่าค่าเฉลี่ย 10 สัปดาห์ 1.5 เท่า</p>
+    <h3>RS Rank และเส้น RS</h3>
+    <p><b>RS Rank (1–99)</b> คะแนนผลตอบแทนถ่วงน้ำหนัก 40% ของ 3 เดือนล่าสุด และ 20% ของ 6, 9, 12 เดือน แล้วจัดอันดับเทียบหุ้นทุกตัวในแอป RS 90 แปลว่าแรงกว่าหุ้นราว 90% ในกลุ่ม</p>
+    <p><b>เส้น RS</b> = ราคาหุ้น ÷ ดัชนี SET ถ้าเส้นนี้อยู่เหนือค่าเฉลี่ย 52 สัปดาห์ของตัวเอง แปลว่าช่วงหลังหุ้นแรงกว่าตลาด (Mansfield RS)</p>
+    <h3>กระบวนท่าขายสลายอีโก้ 4 ระดับ</h3>
+    <svg viewBox="0 0 340 170" style="width:100%;max-width:520px;display:block;margin:6px 0" role="img" aria-label="แผนภาพจุดเตือน 4 ระดับ">
+      <path d="M10 160 C90 160 160 110 220 80 S300 60 335 110" fill="none" stroke="var(--lime)" stroke-width="2.5"/>
+      <path d="M14 158 L40 120 L52 132 L78 92 L90 106 L112 68 L124 84 L150 50 L168 30 L196 62 L222 44 L236 86 L262 128" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M262 128 l-4 -10 l10 4 z" fill="var(--ink)"/>
+      <line x1="14" y1="158" x2="200" y2="22" stroke="var(--mut)" stroke-dasharray="4 3"/>
+      <line x1="124" y1="84" x2="300" y2="56" stroke="var(--mut)" stroke-dasharray="2 3"/>
+      <g font-size="12" fill="var(--ink)" font-family="Kanit,sans-serif"><text x="204" y="22">(1) trendline</text><text x="252" y="50">(2) neckline</text><text x="242" y="80">(3)</text><text x="276" y="140">(4) Magic line</text></g>
+    </svg>
+    <p><b>(1) หลุด trendline</b> ราคาปิดต่ำกว่าเส้นที่ลากผ่านจุดต่ำสองจุดล่าสุดที่ยกตัวขึ้น · <b>(2) หลุด neckline</b> ราคาปิดต่ำกว่าจุดต่ำล่าสุด · <b>(3) ยืนยันกลับตัว</b> หลุด neckline หลังจากทำจุดสูงที่ต่ำลง (lower high) · <b>(4) หลุด Magic line</b> ราคาปิดต่ำกว่าเส้นค่าเฉลี่ย 30 สัปดาห์ จุดสูงต่ำในแอปหาจากราคาปิดรายสัปดาห์ที่สูงหรือต่ำกว่า 2 สัปดาห์ทั้งก่อนและหลัง</p>
+    <h3>ขนาดไม้กับการ stop loss</h3>
+    <p>แนวทางเพิ่มเติมจากผู้เขียน (ไม่ได้อยู่ในหนังสือ): ถ้าโดน stop loss แต่ละไม้ไม่ควรเสียเกิน 0.5% ของพอร์ต</p>
+    <p><b>จำนวนหุ้น = (พอร์ต × 0.5%) ÷ (ราคาซื้อ − จุด stop)</b> ตัวอย่าง พอร์ต 1,000,000 บาท ยอมเสียได้ 5,000 บาท ซื้อที่ 50 บาท stop ที่ 45 บาท เสียหุ้นละ 5 บาท จึงซื้อได้ 1,000 หุ้น เป็นเงิน 50,000 บาท หรือ 5% ของพอร์ต ถ้าราคาลงไปถึง stop จะเสีย 5,000 บาท หรือ 0.5% พอดี</p>
+    <p>เกณฑ์เหล่านี้เป็นตัวช่วยฝึกอ่านกราฟ ไม่ได้คาดการณ์ราคาในอนาคต</p>
+    <a class="book" href="https://zyo71.com" target="_blank" rel="noopener">อ่านแนวคิดเต็มในหนังสือ "หุ้นขาขึ้นรอบใหญ่"<small>Zyo Books · zyo71.com</small></a></div>`;
+  }
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){view=b.dataset.v;render();scrollTo({top:document.querySelector('.tabs').offsetTop})}});
+V.addEventListener('click',e=>{const f=e.target.closest('.chip');if(f){filt=+f.dataset.f;render();return}const r=e.target.closest('.row');if(r)openSheet(S.find(s=>s.code===r.dataset.c))});
+
+const C={port:1000000,risk:.5,entry:50,stop:45,fee:.17,code:''};
+try{const sv=JSON.parse(localStorage.getItem('hkr-size')||'{}');if(sv.port>0)C.port=sv.port;if(sv.fee>=0)C.fee=sv.fee}catch(e){}
+const fmt=(x,d=0)=>x.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+function renderSize(){
+  const s=C.code&&S.find(x=>x.code===C.code);
+  V.innerHTML=`<p class="intro">เครื่องคิดเลขขนาดไม้ ตั้งกรอบให้ไม่เสียเกิน <b>0.5% ของพอร์ต</b> ต่อไม้เมื่อราคาลงถึงจุด stop loss <br><small>แนวทางเพิ่มเติมจากผู้เขียน ไม่ได้อยู่ในหนังสือ</small></p>
+  <style>.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}.form input{min-height:46px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}.full{grid-column:1/-1}.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qb button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}.res{background:#0b0b0b;color:#f2f2f2;border-radius:14px;padding:16px;margin:14px 0}.res .big{font-family:Kanit,sans-serif;font-size:clamp(30px,8vw,42px);color:var(--limebg);line-height:1.1}.res dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:12px 0 0;font-size:15px}.res dd{margin:0;text-align:right;white-space:nowrap;font-weight:600}.res dt{color:#bdbdbd}.gap{border:2px solid var(--red);border-radius:12px;padding:10px 12px;font-size:14.5px}.mx{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.mx td,.mx th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}.mx th:first-child,.mx td:first-child{text-align:left}</style>
+  <div class="form">
+    <label class="full">ขนาดพอร์ต (บาท)<input id="f-port" inputmode="decimal" value="${C.port}"></label>
+    <label class="full">ความเสี่ยงต่อไม้: <b id="rv" style="color:var(--ink)">${C.risk.toFixed(2)}%</b> ของพอร์ต (สูงสุด 0.5%)<input id="f-risk" type="range" min="0.1" max="0.5" step="0.05" value="${C.risk}" style="padding:0;min-height:36px;accent-color:var(--lime)"></label>
+    <label>ราคาซื้อ (บาท)${s?' · '+esc(s.code):''}<input id="f-entry" inputmode="decimal" value="${C.entry}"></label>
+    <label>จุด stop loss (บาท)<input id="f-stop" inputmode="decimal" value="${C.stop}"></label>
+    <label class="full">ค่าคอมฯ + VAT ต่อขา (%)<input id="f-fee" inputmode="decimal" value="${C.fee}"></label>
+  </div>
+  ${s?`<div class="qb" aria-label="เลือกจุด stop จากกราฟ">${s.ex.neck!=null&&s.ex.neck<C.entry?`<button data-st="${s.ex.neck}">neckline ${s.ex.neck.toFixed(2)}</button>`:''}${s.mL<C.entry?`<button data-st="${s.mL.toFixed(2)}">Magic line ${s.mL.toFixed(2)}</button>`:''}<button data-st="${(C.entry*.92).toFixed(2)}">−8% = ${(C.entry*.92).toFixed(2)}</button></div>`:''}
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="gap"><b class="no">ระวัง:</b> ถ้าราคาเปิดกระโดดต่ำกว่าจุด stop (gap down) หรือหุ้นสภาพคล่องต่ำ ขาดทุนจริงอาจเกิน 0.5% ได้ และจำนวนหุ้นปัดลงเป็นหลัก 100 หุ้น (1 board lot)</div>
+  <h3 style="font-size:17px;margin:18px 0 4px">ระยะ stop กว้างขึ้น ไม้ต้องเล็กลง</h3>
+  <table class="mx"><thead><tr><th>ระยะ stop</th><th>ขนาดไม้ (% พอร์ต)</th><th>เงินลงทุน</th></tr></thead><tbody id="mx"></tbody></table>
+  <p class="note">เครื่องคิดเลขนี้ช่วยคำนวณความเสี่ยงเท่านั้น ไม่ได้บอกว่าควรซื้อหุ้นตัวใด หรือควรวาง stop ที่ราคาเท่าไร</p>`;
+  const num=id=>parseFloat(String(document.getElementById(id).value).replace(/,/g,''));
+  const calc=()=>{
+    C.port=num('f-port');C.risk=num('f-risk');C.entry=num('f-entry');C.stop=num('f-stop');C.fee=num('f-fee')||0;
+    document.getElementById('rv').textContent=C.risk.toFixed(2)+'%';
+    try{localStorage.setItem('hkr-size',JSON.stringify({port:C.port,fee:C.fee}))}catch(e){}
+    const r=document.getElementById('res'),riskB=C.port*C.risk/100;
+    document.getElementById('mx').innerHTML=[3,5,8,10,15,20].map(d=>{const w=Math.min(100,C.risk/d*100);return`<tr><td>${d}%</td><td>${w.toFixed(1)}%</td><td>${C.port>0?fmt(C.port*w/100):'–'} บ.</td></tr>`}).join('');
+    if(!(C.port>0&&C.entry>0&&C.stop>0)){r.innerHTML='<p style="margin:0">กรอกขนาดพอร์ต ราคาซื้อ และจุด stop loss ให้ครบ</p>';return}
+    if(C.stop>=C.entry){r.innerHTML='<p style="margin:0">จุด stop loss ต้องต่ำกว่าราคาซื้อ</p>';return}
+    const per=C.entry-C.stop+(C.entry+C.stop)*C.fee/100;let sh=Math.floor(riskB/per/100)*100,cap=false;
+    if(sh*C.entry>C.port){sh=Math.floor(C.port/C.entry/100)*100;cap=true}
+    const val=sh*C.entry,loss=sh*per,dpc=(C.entry-C.stop)/C.entry*100;
+    r.innerHTML=sh<100?`<div class="big">ไม่ถึง 100 หุ้น</div><p style="margin:8px 0 0">ระยะ stop ${dpc.toFixed(1)}% กว้างเกินไปสำหรับเงินเสี่ยง ${fmt(riskB)} บาท จึงซื้อได้ไม่ถึง 1 board lot</p>`
+    :`<div style="color:#bdbdbd;font-size:14px">จำนวนหุ้นสูงสุดตามกรอบความเสี่ยง</div><div class="big">${fmt(sh)} หุ้น</div>
+    <dl><dt>เงินที่ยอมเสียได้ (${C.risk.toFixed(2)}%)</dt><dd>${fmt(riskB)} บ.</dd><dt>ระยะ stop</dt><dd>${dpc.toFixed(1)}%</dd><dt>เสียต่อหุ้น รวมค่าธรรมเนียม</dt><dd>${fmt(per,2)} บ.</dd><dt>เงินลงทุนไม้นี้</dt><dd>${fmt(val)} บ. (${(val/C.port*100).toFixed(1)}%)</dd><dt>ถ้าราคาลงถึง stop จะเสีย</dt><dd style="color:#ff6b6b">${fmt(loss)} บ. (${(loss/C.port*100).toFixed(2)}%)</dd></dl>${cap?'<p style="margin:10px 0 0;color:#e8c547">จำกัดไว้ที่เงินในพอร์ตทั้งหมด ไม่ใช้เงินกู้</p>':''}`;
+  };
+  V.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',calc));
+  V.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{document.getElementById('f-stop').value=b.dataset.st;calc()});
+  calc();
+}
+
+const sheet=document.getElementById('sheet'),panel=document.getElementById('panel');let ro;
+function openSheet(s){
+  const crit=[[s.above,'ราคาอยู่เหนือ Magic line ('+pct(s.dist)+')'],[s.slope>1.5,'Magic line ชี้ขึ้น (5 สัปดาห์ '+pct(s.slope)+')'],[s.newHigh,'ราคาปิดสูงกว่าจุดสูงสุด 200 วัน ('+s.hi40.toFixed(2)+' บ.)'],[s.volOk,'วอลุ่มสัปดาห์ล่าสุดมากกว่าค่าเฉลี่ย 1.5 เท่า'],[s.rs>=70,'RS Rank '+s.rs+' (เกณฑ์ศึกษา 70 ขึ้นไป)'],[s.mrs>0,'เส้น RS เหนือค่าเฉลี่ย 52 สัปดาห์ = แรงกว่าดัชนี ('+pct(s.mrs)+')']];
+  const msg={1:'ราคาเคลื่อนไหวรอบเส้นที่แบนราบ เข้าลักษณะช่วงสะสมตามเกณฑ์',2:'ราคาอยู่เหนือเส้นที่ชี้ขึ้น เข้าลักษณะช่วงขาขึ้นตามเกณฑ์',3:'ราคาแกว่งรอบเส้นที่เริ่มแบนหลังขาขึ้น เข้าลักษณะช่วงแจกจ่ายตามเกณฑ์',4:'ราคาอยู่ใต้เส้นที่ชี้ลง เข้าลักษณะช่วงขาลงตามเกณฑ์'}[s.st];
+  const chs=[...CH[s.st],...(s.newHigh?CH.high:[]),...(s.st===2?CH.hold:[])].filter((c,i,a)=>a.indexOf(c)===i).slice(0,3);
+  panel.innerHTML=`<div class="ph"><div><h2>${esc(s.code)}</h2><div class="meta" style="color:var(--mut)">${esc(s.sect)} · ราคาปิด ${s.last.toFixed(2)} บ. · ${DEMO?'ข้อมูลจำลอง':'ณ '+esc(ASOF)}</div></div><button class="x" id="cl" aria-label="ปิด">✕</button></div>
+  <div class="fig"><svg id="ch" role="img" aria-label="กราฟราคารายสัปดาห์กับ Magic line"></svg></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>ราคาปิดรายสัปดาห์</span><span><i style="background:var(--lime)"></i>Magic line (30 สัปดาห์)</span><span><i style="background:var(--s3)"></i>trendline</span><span><i style="background:var(--s4)"></i>neckline</span></div>
+  <div class="status c${s.st}"><b>สถานะตามเกณฑ์: ${SN[s.st]}</b><span>${msg}</span></div>
+  <p style="margin:0 0 10px">ผลตอบแทน 52 สัปดาห์เทียบดัชนี ${esc(IXNAME)}: <b class="${s.vsIdx>=0?'ok':'no'}">${pct(s.vsIdx)}</b> · เส้น RS 4 สัปดาห์ล่าสุด${s.rsUp?'ชี้ขึ้น':'ชี้ลง'}</p>
+  <h3 style="font-size:17px">ผ่านเกณฑ์ข้อไหนบ้าง</h3>
+  <ul class="crit">${crit.map(([ok,t])=>`<li><span class="${ok?'ok':'no'}">${ok?'✓':'✕'}</span><span>${esc(t)}</span></li>`).join('')}</ul>
+  <h3 style="font-size:17px;margin-top:14px">กระบวนท่าขายสลายอีโก้: ถึงระดับไหนแล้ว</h3>
+  <ul class="crit">${[[s.ex.t1,'(1) หลุด trendline'+(s.ex.tl?' ('+s.ex.tl.at(s.p.length-1).toFixed(2)+' บ.)':' — ยังลากเส้นไม่ได้')],[s.ex.t2,'(2) หลุด neckline'+(s.ex.neck!=null?' ('+s.ex.neck.toFixed(2)+' บ.)':'')],[s.ex.t3,'(3) ยืนยันกลับตัว: หลุด neckline หลังทำ lower high'],[s.ex.t4,'(4) หลุด Magic line ('+s.mL.toFixed(2)+' บ.)']].map(([on,t])=>`<li><span class="${on?'no':'ok'}">${on?'!':'–'}</span><span>${esc(t)}${on?' <b class="no">เกิดแล้ว</b>':''}</span></li>`).join('')}</ul>
+  <button class="read" id="tosize" style="width:100%;border:0;text-align:start">คำนวณขนาดไม้ไม่ให้เสียเกิน 0.5% ของพอร์ต →</button>
+  <h3 style="font-size:17px;margin-top:14px">อ่านต่อในหนังสือ</h3>
+  ${chs.map(c=>`<a class="read" href="https://zyo71.com" target="_blank" rel="noopener">บท ${esc(c)} →</a>`).join('')}
+  <p class="mini">ข้อมูลเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำให้ซื้อหรือขาย</p>`;
+  sheet.classList.add('on');document.body.style.overflow='hidden';
+  const svg=document.getElementById('ch');
+  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,p=s.p.slice(-70),m=s.m.slice(-70),vals=[...p,...m.filter(y=>y!=null)],lo=Math.min(...vals),hi=Math.max(...vals),pad=12,X=i=>pad+i/(p.length-1)*(W-pad*2),Y=y=>H-pad-(y-lo)/(hi-lo||1)*(H-pad*2-14);
+    const path=a=>a.map((y,i)=>y==null?'':((i&&a[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1))).join('');
+    svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${Y(s.hi40)}" y2="${Y(s.hi40)}" stroke="var(--mut)" stroke-dasharray="2 4"/><text x="${pad}" y="${Y(s.hi40)-5}" fill="var(--mut)" font-size="12">สูงสุด 200 วัน</text>${(()=>{const o=s.p.length-p.length,L=s.p.length-1,e=s.ex;let t='';if(e.tl&&e.tl.a>=o)t+=`<line x1="${X(e.tl.a-o)}" y1="${Y(s.p[e.tl.a])}" x2="${X(L-o)}" y2="${Y(e.tl.at(L))}" stroke="var(--s3)" stroke-width="1.8" stroke-dasharray="6 4"/>`;if(e.neckI!=null&&e.neckI>=o)t+=`<line x1="${X(e.neckI-o)}" y1="${Y(e.neck)}" x2="${X(L-o)}" y2="${Y(e.neck)}" stroke="var(--s4)" stroke-width="1.8" stroke-dasharray="2 3"/>`;return t})()}<path d="${path(m)}" fill="none" stroke="var(--lime)" stroke-width="2.5"/><path d="${path(p)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(p.length-1)}" cy="${Y(p[p.length-1])}" r="4" fill="var(--ink)"/>`};
+  ro=new ResizeObserver(draw);ro.observe(svg);
+  document.getElementById('tosize').onclick=()=>{C.code=s.code;C.entry=s.last;C.stop=s.ex.neck!=null&&s.ex.neck<s.last?s.ex.neck:+(s.last*.92).toFixed(2);closeSheet();view='size';render();scrollTo({top:document.querySelector('.tabs').offsetTop})};
+  document.getElementById('cl').onclick=closeSheet;document.getElementById('cl').focus();
+}
+function closeSheet(){sheet.classList.remove('on');document.body.style.overflow='';if(ro)ro.disconnect()}
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+
+const gate=document.getElementById('gate');let seen=false;
+try{seen=localStorage.getItem('hkr-accept')==='1'}catch(e){}
+if(!seen)gate.classList.add('on');
+fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.stocks||!d.index)return;const b=build(d.stocks,d.index.p);if(!b.length)return;S=b;DEMO=false;IXNAME=String(d.index.name||'SET');ASOF=String(d.asof||'');document.getElementById('dm').textContent='ข้อมูล ณ '+ASOF;render()}).catch(()=>{});
+document.getElementById('acc').onclick=()=>{try{localStorage.setItem('hkr-accept','1')}catch(e){}gate.classList.remove('on')};
+render();
+}
+</script>
+</body>
+</html>
