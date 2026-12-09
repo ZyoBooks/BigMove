@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หุ้นขาขึ้นรอบใหญ่</title>
+<meta name="claude:search" content="แอปสแกนหุ้นไทยตามแนวคิดหนังสือหุ้นขาขึ้นรอบใหญ่ แยกหุ้นเป็น Stage 1 ถึง 4 ตามเส้นค่าเฉลี่ย 30 สัปดาห์ (Magic line) แสดงหุ้นที่ทำหรือใกล้ทำจุดสูงสุดใหม่ในรอบ 52 สัปดาห์ และสถานะการทนถือ หน้าตาเป็นแอปมือถือพื้นดำตัวอักษรเขียวสะท้อน มีคำเตือนสีแดงว่าเป็นข้อมูลเพื่อการศึกษาเท่านั้น แถบบอกวันที่ของข้อมูล และส่วนเกี่ยวกับหนังสือพร้อมปุ่มสั่งซื้อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ครูที่ใจเย็น ชัดเจน ไม่ชี้นำ — เครื่องมือเรียนรู้ ไม่ใช่ห้องค้า
+   IDEA: ปกหนังสือ "หุ้นขาขึ้นรอบใหญ่" ที่กลายเป็นแอป — พื้นดำ เส้นกราฟขาว ตัวหนังสือเขียวสะท้อน
+   PICTURE: ตัวสแกนเนอร์เองคือภาพ — แถบ Stage 1–4 และรายการหุ้นพร้อมกราฟจิ๋วกับ Magic line
+   COLOUR and TYPE: ดำ #0b0b0b, เขียวสะท้อน #a6e22e, ขาว; แดง #e0201b เฉพาะคำเตือน; Kanit 800 + Sarabun
+   LAYOUT: คอลัมน์เดียวแบบแอปมือถือ กว้างสุด 720px คำเตือนบนสุด แท็บ แล้วรายการ */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f0,#0b0b0b);--card:light-dark(#fff,#161616);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#e2e2dc,#2a2a2a);--lime:light-dark(#4f8a00,#a6e22e);--limebg:#a6e22e;--red:#e0201b;--s1:light-dark(#8a6d00,#e8c547);--s2:light-dark(#2f7a00,#a6e22e);--s3:light-dark(#b35a00,#ff9f43);--s4:light-dark(#c0221d,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Kanit,Sarabun,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.warn{background:var(--red);color:#fff;padding:18px 0 16px;border-bottom:4px solid #8f0f0b}
+.warn h2{font-size:clamp(22px,5.5vw,30px);font-weight:800;margin-bottom:6px}
+.warn p{margin:0;font-size:15.5px;line-height:1.5}
+</style>
+<section class="warn" role="alert">
+  <div class="wrap">
+    <h2>⚠ เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</h2>
+    <p>ข้อมูลในแอปนี้คำนวณอัตโนมัติจากเกณฑ์ทางเทคนิคตามแนวคิดในหนังสือ "หุ้นขาขึ้นรอบใหญ่" ไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหลักทรัพย์ใด ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. และไม่รับผิดชอบต่อผลการลงทุนของผู้ใช้ การลงทุนมีความเสี่ยง โปรดศึกษาและตัดสินใจด้วยตนเอง</p>
+  </div>
+</section>
+
+<style>
+.src{padding:10px 0 9px;font-family:Kanit,Sarabun,sans-serif;font-weight:600;font-size:16px;line-height:1.35}
+.src small{display:block;font-family:Sarabun,sans-serif;font-weight:400;font-size:13.5px;opacity:.9;margin-top:2px}
+.src.demo{background:#e8c547;color:#1a1400;border-bottom:3px solid #8a6d00}
+.src.live{background:#0b0b0b;color:var(--limebg);border-bottom:1px solid #2a2a2a}
+.src.live small{color:#d6d6d6}
+.src.old{background:#3a2a00;color:#ffd75e}
+</style>
+<div class="src demo" id="src" role="status"><div class="wrap"><span id="srcT">เวอร์ชันทดลอง: ใช้ข้อมูลตัวอย่าง ไม่ใช่ราคาจริง</span><small id="srcS">ราคา กราฟ และชื่อหุ้น DEMO ทั้งหมดในหน้านี้สร้างขึ้นเพื่อแสดงหน้าตาแอปเท่านั้น</small></div></div>
+
+<style>
+.hero{background:#0b0b0b;color:#f2f2f2;padding:22px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(36px,10vw,52px);font-weight:800;color:var(--limebg);letter-spacing:-.5px}
+.hero .sub{color:#bdbdbd;margin:6px 0 0;font-size:15px}
+.hero .free span{color:#e8e8e8;font-size:13.5px}
+.hero .free{display:inline-block;margin:10px 0 0;padding:5px 12px;border-radius:10px;border:1px solid #a6e22e;color:#a6e22e;font-size:14px}
+.hero svg{display:block;width:100%;height:120px;margin-top:8px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>หุ้นขาขึ้นรอบใหญ่</h1>
+    <p class="sub">สแกนหุ้นไทยตามวัฏจักรราคา 4 Stage · ห้องเรียนคู่หนังสือ</p>
+    <p class="free">แอปนี้ให้ใช้ฟรีเพื่อการศึกษา ไม่มีค่าใช้จ่าย ไม่ต้องสมัครสมาชิก<br><span>แอปนี้ทำขึ้นเพื่อให้ผู้อ่านได้ทดลองแนวคิดจากหนังสือกับกราฟจริง ไม่ได้ทำขึ้นเพื่อใช้เป็นข้อมูลประกอบการซื้อขายหุ้น</span></p>
+  </div>
+  <svg viewBox="0 0 720 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L40 104 L70 92 L100 106 L130 96 L160 104 L190 90 L230 98 L270 52 L300 70 L330 38 L360 54 L400 14 L430 30 L460 18 L490 32 L520 26 L550 50 L580 44 L620 84 L650 72 L720 116" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 96 C120 112 200 104 260 84 S380 20 460 22 S560 40 720 112" fill="none" stroke="#a6e22e" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="#8a8a8a" font-size="13" font-family="Kanit,sans-serif"><text x="70" y="22">สะสม</text><text x="250" y="22">ขาขึ้น</text><text x="470" y="62">แจกจ่าย</text><text x="640" y="40">ขาลง</text></g>
+  </svg>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:1 0 auto;min-height:48px;padding:0 12px;border:0;background:none;font-family:Kanit,sans-serif;font-weight:600;font-size:15px;color:var(--mut);border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--lime)}
+</style>
+<nav class="tabs" aria-label="เมนู"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-v="stage" aria-selected="true">สแกน Stage</button>
+  <button class="tab" role="tab" data-v="rs" aria-selected="false">แรงค์ RS</button>
+  <button class="tab" role="tab" data-v="high" aria-selected="false">52W High</button>
+  <button class="tab" role="tab" data-v="hold" aria-selected="false">ทนถือ</button>
+  <button class="tab" role="tab" data-v="size" aria-selected="false">ฝึกคำนวณความเสี่ยง</button>
+  <button class="tab" role="tab" data-v="learn" aria-selected="false">วิธีอ่าน</button>
+  <button class="tab" role="tab" data-v="lib" aria-selected="false">ห้องสมุด</button>
+</div></nav>
+
+<style>
+main{padding:18px 0 40px}
+.intro{color:var(--mut);font-size:15px;margin:0 0 14px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.chip{min-height:64px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px;text-align:center;line-height:1.2}
+.chip b{display:block;font-family:Kanit,sans-serif;font-size:22px}
+.chip small{font-size:13px;color:var(--mut)}
+.chip[aria-pressed=true]{border-color:currentColor}
+.c1{color:var(--s1)}.c2{color:var(--s2)}.c3{color:var(--s3)}.c4{color:var(--s4)}
+.search{width:100%;min-height:46px;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;align-items:center;gap:10px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:64px}
+.row h3{font-size:17px}
+.row .meta{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row svg{width:92px;height:40px;display:block}
+.badge{font-family:Kanit,sans-serif;font-weight:600;font-size:13px;padding:3px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.pill{font-size:13px;white-space:nowrap}.fr{color:var(--s1);font-weight:700}
+.bs{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wb{font-family:Kanit,sans-serif;font-weight:600;font-size:12px;padding:1px 6px;border-radius:6px;white-space:nowrap;color:#fff}
+.w1{background:#9a7a00}.w2,.w3{background:#c25e00}.w4{background:#c0221d}
+.rs{font-family:Kanit,sans-serif;font-weight:600;font-size:12px;padding:1px 6px;border-radius:6px;margin-right:4px}
+.rh{background:var(--limebg);color:#0b0b0b}.rm{background:var(--line);color:var(--ink)}.rl{border:1px solid var(--line);color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.learn h3{font-size:20px;margin:20px 0 6px}.learn p{margin:0 0 8px}
+.learn .st{border-left:4px solid currentColor;padding:2px 0 2px 12px;margin:10px 0}
+.learn .st p{color:var(--ink)}
+.book{display:block;margin-top:22px;background:#0b0b0b;color:var(--limebg);border-radius:14px;padding:18px;text-decoration:none;font-family:Kanit,sans-serif;font-size:19px}
+.book small{display:block;color:#bdbdbd;font-family:Sarabun,sans-serif;font-size:14px}
+</style>
+<style>
+.lib h3{font-size:20px;margin:22px 0 8px}
+.jr{list-style:none;padding:0;margin:0 0 6px;counter-reset:j}
+.jr li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.jr b.n{font-family:Kanit,sans-serif;font-size:20px;color:var(--lime)}
+.jr small{display:block;color:var(--mut);font-size:13.5px}
+.grp{font-family:Kanit,sans-serif;font-weight:600;font-size:16px;margin:20px 0 6px}
+.grp span{color:var(--lime);font-size:22px;margin-right:6px}
+details.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 14px}
+details.bk summary{cursor:pointer;list-style:none;padding:12px 0;min-height:48px}
+details.bk summary::-webkit-details-marker{display:none}
+details.bk summary b{font-family:Kanit,sans-serif;font-weight:600;font-size:17px;display:block}
+details.bk summary small{color:var(--mut);font-size:13.5px}
+details.bk[open] summary{border-bottom:1px solid var(--line)}
+.bk .tg{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--lime);color:var(--lime);margin-left:6px;vertical-align:middle;font-family:Sarabun,sans-serif}
+.bk p.nt{margin:10px 0 4px;font-size:15px}
+.bk h4{font-family:Kanit,sans-serif;font-weight:600;font-size:15px;margin:14px 0 4px;color:var(--lime)}
+.bk ul{margin:0 0 12px;padding-left:20px}.bk li{margin:3px 0;font-size:15px}
+</style>
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<style>
+.buy{display:block;min-height:52px;padding:12px 16px;border-radius:12px;background:#a6e22e;color:#0b0b0b;text-decoration:none;font-family:Kanit,sans-serif;font-weight:600;font-size:18px;line-height:1.3;margin-top:10px;border:2px solid #a6e22e}
+.buy small{display:block;font-family:Sarabun,sans-serif;font-weight:400;font-size:13.5px;color:#26330a}
+.buy:hover{background:#b8f04a}.buy:focus-visible{outline:3px solid #f2f2f2;outline-offset:3px}
+.chs{margin:6px 0 0;font-size:15px}.chs span{display:inline-block;margin:3px 4px 0 0;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.about{background:#0b0b0b;color:#f2f2f2;padding:32px 0 20px;margin-top:8px;border-top:4px solid #a6e22e}
+.ab{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.ab img{width:150px;height:auto;border-radius:6px;box-shadow:0 8px 24px rgb(0 0 0/.6);display:block}
+.about h2{font-size:15px;color:#bdbdbd;font-weight:600;margin-bottom:4px}
+.about h3{font-size:clamp(28px,7vw,38px);color:#a6e22e;font-weight:800;margin-bottom:10px}
+.about p{margin:0 0 10px;color:#e8e8e8}.about .mut{color:#bdbdbd;font-size:14.5px}
+.about .buy{max-width:360px}
+.foot{font-size:13px;color:#9a9a9a;margin-top:22px;text-align:center}
+@media(max-width:480px){.ab{grid-template-columns:1fr;justify-items:center;text-align:center}.about p{text-align:start}.ab img{width:140px}.about .buy{margin-inline:auto;text-align:center}}
+</style>
+<footer class="about" id="book" aria-labelledby="bk-h">
+  <div class="wrap ab">
+    <img src="data:image/jpeg;base64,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" alt="ปกหนังสือ หุ้นขาขึ้นรอบใหญ่" width="150" height="217" loading="lazy">
+    <div>
+      <h2 id="bk-h">เกี่ยวกับหนังสือ</h2>
+      <h3>หุ้นขาขึ้นรอบใหญ่</h3>
+      <p>หนังสือที่พาไปรู้จักวัฏจักรราคาหุ้นทั้ง 4 ช่วง โดยเจาะลึกช่วงสะสม ขาขึ้น และแจกจ่าย ใช้แนวคิดของ Stan Weinstein และ Richard D. Wyckoff ร่วมกับ Magic line อธิบายรูปแบบราคา จุดซื้อที่ใช่ การทนถือ Stop Loss และ Take Profit พร้อมตัวอย่างกราฟจริง</p>
+      <p class="mut">แอปนี้หยิบเกณฑ์บางส่วนในเล่มมาให้ลองฝึกดูเท่านั้น เหตุผลเบื้องหลังและวิธีอ่านกราฟฉบับเต็มอยู่ในหนังสือ</p>
+      <a class="buy" href="https://m.me/ZyoBooks" target="_blank" rel="noopener">สั่งหนังสือ →<small>ทักแชทเพจ Zyo Books ทาง Messenger</small></a>
+    </div>
+  </div>
+  <p class="wrap foot">Zyo Books · แอปนี้ให้ใช้ฟรีเพื่อการศึกษา ไม่มีค่าใช้จ่าย ไม่ต้องสมัครสมาชิก<br>แอปนี้ทำขึ้นเพื่อให้ผู้อ่านได้ทดลองแนวคิดจากหนังสือกับกราฟจริง ไม่ได้ทำขึ้นเพื่อใช้เป็นข้อมูลประกอบการซื้อขายหุ้น · ข้อมูลในแอปไม่ใช่คำแนะนำการลงทุน</p>
+</footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:18px 16px 28px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ph h2{font-size:30px}
+.x{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:50%;font-size:20px}
+.fig{position:relative;height:220px;margin:12px 0;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+.crit{list-style:none;padding:0;margin:10px 0}
+.crit li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ok{color:var(--s2);font-weight:700}.no{color:var(--s4);font-weight:700}
+.status{background:var(--card);border:2px solid currentColor;border-radius:12px;padding:12px;margin:12px 0}
+.status b{font-family:Kanit,sans-serif;font-size:18px;display:block}
+.status span{color:var(--ink);font-size:15px}
+.read{display:block;min-height:48px;padding:12px 14px;border-radius:12px;background:#0b0b0b;color:var(--limebg);text-decoration:none;font-family:Kanit,sans-serif;margin-top:8px}
+.mini{font-size:13px;color:var(--red);margin-top:14px;font-weight:600}
+.gate .panel{border-radius:18px;margin:16px;max-width:520px}
+.gate .sheet{align-items:center}
+.gate h2{color:var(--red);font-size:24px;margin-bottom:8px}
+.accept{width:100%;min-height:50px;margin-top:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:Kanit,sans-serif;font-size:17px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="รายละเอียดหุ้น"><div class="panel" id="panel"></div></div>
+<div class="sheet" id="gate" role="dialog" aria-modal="true" aria-label="ข้อตกลงก่อนใช้งาน" style="align-items:center"><div class="panel" style="border-radius:18px;margin:16px;max-width:520px">
+  <h2 style="color:var(--red);font-size:24px;margin-bottom:8px">ก่อนเริ่มใช้งาน</h2>
+  <p>แอปนี้เป็น<b>เครื่องมือประกอบการศึกษา</b>แนวคิดในหนังสือ "หุ้นขาขึ้นรอบใหญ่" เท่านั้น</p>
+  <p>สถานะ Stage และผลสแกนทุกอย่างคำนวณจากสูตรอัตโนมัติ <b>ไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหุ้นตัวใด</b> ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. และไม่รับผิดชอบต่อผลการลงทุนของผู้ใช้</p>
+  <button class="accept" id="acc">ฉันเข้าใจและยอมรับ</button>
+</div></div>
+
+<script>
+{
+const CH={1:['Bottom Patterns','การสะสมในช่วงต้นของขาขึ้น'],2:['จุดซื้อระหว่างขาขึ้น','The line of least resistance'],3:['Take Profit','Stop Loss'],4:['Stop Loss','วัฏจักรราคาหุ้น'],high:['ต้นเทรนด์ที่จุดสูงสุด','Bottom Patterns'],hold:['การทนรวย','Stop Loss']};
+const SN={1:'Stage 1 สะสม',2:'Stage 2 ขาขึ้น',3:'Stage 3 แจกจ่าย',4:'Stage 4 ขาลง'};
+const SECT=['พลังงาน','ธนาคาร','ค้าปลีก','อสังหาฯ','อาหาร','เทคโนโลยี','การแพทย์','ขนส่ง','ท่องเที่ยว','วัสดุก่อสร้าง','สื่อสาร','อิเล็กทรอนิกส์'];
+const SHAPES=['base','breakout','trend','trend','top','down','base','breakout','trend','top','down','dip','trend','base','down','breakout','trend','dip'];
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
+function gen(shape){
+  const n=90,p=[];let x=20+rnd()*60;const v=[];
+  for(let i=0;i<n;i++){
+    const t=i/n;let d=0;
+    if(shape==='base')d=t<.4?-.016:(rnd()-.5)*.004;
+    if(shape==='breakout')d=t<.75?(t<.3?-.01:.0003):(i>n-3?.05:.012);
+    if(shape==='trend')d=t<.3?-.004:.011;
+    if(shape==='dip')d=t<.3?-.004:(t<.95?.012:-.035);
+    if(shape==='top')d=t<.2?0:(t<.6?.014:-.0005);
+    if(shape==='down')d=t<.35?.012:(t<.55?0:-.013);
+    x*=1+d+(rnd()-.5)*.045;p.push(+x.toFixed(2));
+    const big=(shape==='breakout'&&i>=n-2);v.push(Math.round((big?2.4:1)*(60+rnd()*60)));
+  }
+  return{p,v};
+}
+function ma(a,k){return a.map((_,i)=>i<k-1?null:a.slice(i-k+1,i+1).reduce((s,y)=>s+y,0)/k)}
+function analyse(o){
+  const p=o.p,m=ma(p,30),L=p.length-1,last=p[L],mL=m[L],slope=(mL-m[L-5])/m[L-5]*100;
+  const isNH=j=>j>=52&&p[j]>=Math.max(...p.slice(j-52,j));
+  const hi52=Math.max(...p.slice(L-52,L)),newHigh=isNH(L),top52=Math.max(...p.slice(L-52,L+1)),fromHi=(last/top52-1)*100;
+  let nhWk=null;for(let j=L;j>=L-4;j--)if(isNH(j)){nhWk=L-j;break}
+  let first=false,nhVol=false;
+  if(nhWk!=null){const j=L-nhWk;first=true;for(let i=j-1;i>=j-26;i--)if(isNH(i)){first=false;break}
+    const va=o.v.slice(j-10,j).reduce((a,b)=>a+b,0)/10;nhVol=o.v[j]>va*1.5}
+  const vAvg=o.v.slice(L-11,L-1).reduce((s,y)=>s+y,0)/10,volOk=o.v[L]>vAvg*1.5;
+  const above=last>mL,dist=(last-mL)/mL*100,prior=last>=.75*Math.max(...p);
+  let st;
+  if(above&&slope>1.5)st=2;else if(!above&&slope<-1.5)st=4;
+  else st=prior?3:1;
+  const wasAbove=p.slice(L-6,L).some((y,i)=>y>m[L-6+i]);
+  return{m,last,mL,slope,newHigh,volOk,above,dist,st,hi52,top52,fromHi,nhWk,first,nhVol,broke:!above&&wasAbove,ex:exitCheck(p,m)};
+}
+function exitCheck(p,m){
+  const L=p.length-1,k=2,lo=[],hi=[];
+  for(let i=Math.max(k,L-45);i<=L-k;i++){const w=p.slice(i-k,i+k+1);if(p[i]===Math.min(...w))lo.push(i);if(p[i]===Math.max(...w))hi.push(i)}
+  let tl=null;
+  for(let j=lo.length-1;j>0;j--){const a=lo[j-1],b=lo[j];if(p[a]<p[b]){tl={a,b,sl:(p[b]-p[a])/(b-a)};tl.at=i=>p[a]+tl.sl*(i-a);break}}
+  const neckI=lo.length?lo[lo.length-1]:null,neck=neckI==null?null:p[neckI];
+  const hL=hi[hi.length-1],hP=hi[hi.length-2],lowerHigh=hi.length>1&&hL>neckI&&p[hL]<p[hP];
+  const t1=!!tl&&p[L]<tl.at(L),t2=neck!=null&&p[L]<neck,t3=t2&&lowerHigh,t4=p[L]<m[L];
+  return{tl,neckI,neck,t1,t2,t3,t4,lvl:t4?4:t3?3:t2?2:t1?1:0};
+}
+const LV=[['ยังไม่มีสัญญาณเตือน','c2'],['ระดับ 1 · หลุด trendline','c1'],['ระดับ 2 · หลุด neckline','c3'],['ระดับ 3 · ยืนยันกลับตัว','c3'],['ระดับ 4 · หลุด Magic line','c4']];
+function rsCalc(s,ix){
+  const n=Math.min(s.p.length,ix.length),p=s.p.slice(-n),I=ix.slice(-n),r=p.map((y,i)=>y/I[i]),rm=ma(r,52),L=n-1;
+  const ret=(a,k)=>a[L]/a[Math.max(0,L-k)]-1;
+  s.score=.4*ret(p,13)+.2*ret(p,26)+.2*ret(p,39)+.2*ret(p,52);
+  s.mrs=rm[L]?(r[L]/rm[L]-1)*100:0;s.rsUp=r[L]>r[Math.max(0,L-4)];s.vsIdx=(ret(p,52)-ret(I,52))*100;
+}
+function build(raw,ix){
+  const out=raw.filter(o=>o.p&&o.p.length>=60).map(o=>({...o,...analyse(o)}));out.forEach(s=>rsCalc(s,ix));
+  [...out].sort((a,b)=>a.score-b.score).forEach((s,i,a)=>s.rs=Math.max(1,Math.min(99,Math.round((i+1)/a.length*99))));
+  return out;
+}
+const IX=(()=>{let x=1400;const a=[];for(let i=0;i<90;i++){x*=1+.0015+(rnd()-.5)*.03;a.push(+x.toFixed(2))}return a})();
+let S=build(SHAPES.map((sh,i)=>({code:'DEMO-'+String.fromCharCode(65+i),sect:SECT[i%SECT.length],...gen(sh)})),IX),DEMO=true,IXNAME='SET (จำลอง)',ASOF='';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function spark(s,w=92,h=40){
+  const p=s.p.slice(-52),m=s.m.slice(-52),lo=Math.min(...p,...m),hi=Math.max(...p,...m),X=i=>i/(p.length-1)*w,Y=y=>h-3-(y-lo)/(hi-lo||1)*(h-6);
+  return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${m.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--lime)" stroke-width="1.5" stroke-dasharray="3 2"/><path d="${p.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>`;
+}
+const pct=x=>(x>0?'+':'')+x.toFixed(1)+'%';
+const row=(s,extra)=>`<button class="row" data-c="${esc(s.code)}"><div><h3>${esc(s.code)}</h3><div class="meta"><b class="rs r${s.rs>=80?'h':s.rs>=50?'m':'l'}">RS ${s.rs}</b> ${esc(s.sect)} · ${s.last.toFixed(2)} บ. · ${extra}</div></div>${spark(s)}<span class="bs"><span class="badge c${s.st}">S${s.st}</span>${(s.st===2||s.st===3)&&s.ex.lvl?`<span class="wb w${s.ex.lvl}" title="สัญญาณเตือนระดับ ${s.ex.lvl}: ${LV[s.ex.lvl][0]}">⚠${s.ex.lvl}</span>`:''}</span></button>`;
+
+let view='stage',filt=2,q='';
+const V=document.getElementById('view');
+const srcNote=()=>DEMO?`ข้อมูลจำลอง ${S.length} ตัว เพื่อแสดงหน้าตาแอป ไม่ใช่ราคาจริง`:`ข้อมูลราคาปิดรายสัปดาห์ ${S.length} ตัว ณ ${esc(ASOF)} · อาจล่าช้าหรือคลาดเคลื่อนได้`;
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+  if(view==='stage'){
+    const cnt=[1,2,3,4].map(k=>S.filter(s=>s.st===k).length);
+    const list=S.filter(s=>s.st===filt&&s.code.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.rs-a.rs);
+    V.innerHTML=`<p class="intro">แยกหุ้นตามตำแหน่งราคาเทียบกับ Magic line (เส้นค่าเฉลี่ย 30 สัปดาห์) และทิศทางของเส้น เรียงตาม RS Rank จากมากไปน้อย ป้าย ⚠ คือระดับสัญญาณเตือนกระบวนท่าขายสลายอีโก้ (ดูแท็บทนถือ) แตะที่หุ้นเพื่อดูรายละเอียด</p>
+    <div class="chips">${[1,2,3,4].map(k=>`<button class="chip c${k}" data-f="${k}" aria-pressed="${filt===k}"><b>${cnt[k-1]}</b><small>${SN[k].split(' ')[0]} ${k}<br>${SN[k].split(' ')[2]}</small></button>`).join('')}</div>
+    <input class="search" id="q" type="search" placeholder="ค้นหาชื่อหุ้น" value="${esc(q)}" aria-label="ค้นหาชื่อหุ้น">
+    <div class="list">${list.map(s=>row(s,'ห่างเส้น '+pct(s.dist))).join('')||'<p class="empty">ไม่มีหุ้นที่ตรงเงื่อนไข</p>'}</div>
+    <p class="note">${srcNote()}</p>`;
+    const qi=document.getElementById('q');qi.oninput=e=>{q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)};
+  }else if(view==='rs'){
+    const list=[...S].sort((a,b)=>b.rs-a.rs);
+    V.innerHTML=`<p class="intro">จัดอันดับความแข็งแกร่งของราคาเทียบกับหุ้นทุกตัวในแอป (1–99) ถ่วงน้ำหนักผลตอบแทน 3 เดือนมากที่สุด แล้วตามด้วย 6, 9 และ 12 เดือน ส่วน "เส้น RS" บอกว่าหุ้นแรงกว่าดัชนี ${esc(IXNAME)} หรือไม่ ตามแนวคิด Mansfield RS ของ Stan Weinstein</p>
+    <div class="list">${list.map(s=>row(s,s.mrs>0?'<span class="pill ok">แรงกว่าดัชนี</span>':'<span class="pill no">อ่อนกว่าดัชนี</span>')).join('')}</div>
+    <p class="note">${srcNote()} · RS สูงบอกแค่ว่าที่ผ่านมาราคาแข็งแกร่ง ไม่ได้บอกว่าจะขึ้นต่อ</p>`;
+  }else if(view==='high'){
+    const just=S.filter(s=>s.nhWk!=null).sort((a,b)=>a.nhWk-b.nhWk||b.first-a.first||b.rs-a.rs);
+    const near=S.filter(s=>s.nhWk==null&&s.fromHi>=-5).sort((a,b)=>b.fromHi-a.fromHi);
+    const tag=s=>(s.nhWk===0?'<span class="pill ok">สัปดาห์นี้</span>':`<span class="pill">${s.nhWk} สัปดาห์ก่อน</span>`)+(s.first?' <span class="pill fr">ครั้งแรกในรอบ 6 เดือน</span>':'')+(s.nhVol?' <span class="pill ok">วอลุ่มยืนยัน</span>':'');
+    V.innerHTML=`<p class="intro">ตามบท "ต้นเทรนด์ที่จุดสูงสุด" เน้นหุ้นที่<b>เพิ่งทำ</b>จุดสูงสุดใหม่ในรอบ 52 สัปดาห์ และหุ้นที่<b>กำลังจะทำ</b> ป้าย "ครั้งแรกในรอบ 6 เดือน" คือ New High ครั้งแรกหลังจากหยุดทำมานานกว่า 26 สัปดาห์ มักเป็นจังหวะที่ราคาเพิ่งพ้นช่วงสะสม</p>
+    <h3 style="font-size:18px;margin:6px 0 8px" class="c2">เพิ่งทำ New High (ภายใน 4 สัปดาห์) <small style="color:var(--mut);font-weight:400">(${just.length})</small></h3>
+    <div class="list">${just.map(s=>row(s,tag(s))).join('')||'<p class="empty">ช่วงนี้ไม่มีหุ้นทำ New High</p>'}</div>
+    <h3 style="font-size:18px;margin:18px 0 8px" class="c1">ใกล้ทำ New High (ห่างไม่เกิน 5%) <small style="color:var(--mut);font-weight:400">(${near.length})</small></h3>
+    <div class="list">${near.map(s=>row(s,'ห่างจุดสูงสุด '+pct(s.fromHi)+' ('+s.top52.toFixed(2)+' บ.)')).join('')||'<p class="empty">ไม่มีหุ้นที่อยู่ใกล้จุดสูงสุด</p>'}</div>
+    <p class="note">${srcNote()} · ใช้ราคาปิดรายสัปดาห์ · การทำ New High ไม่ได้หมายความว่าราคาจะขึ้นต่อ</p>`;
+  }else if(view==='hold'){
+    const pool=S.filter(s=>s.st===2||s.st===3||s.broke);
+    V.innerHTML=`<p class="intro">ตามบท "การทนรวย" ช่วงขาขึ้นราคามักยืนเหนือ Magic line ได้ตลอด หน้านี้จัดหุ้นที่อยู่ในช่วงขาขึ้นหรือแจกจ่ายตาม "กระบวนท่าขายสลายอีโก้" 4 ระดับในหนังสือ เพื่อให้เห็นว่าแต่ละตัวมีสัญญาณเตือนถึงระดับไหนแล้ว</p>
+    ${[0,1,2,3,4].map(l=>{const g=pool.filter(s=>s.ex.lvl===l).sort((a,b)=>a.dist-b.dist);return g.length?`<h3 style="font-size:18px;margin:16px 0 8px" class="${LV[l][1]}">${LV[l][0]} <small style="color:var(--mut);font-weight:400">(${g.length})</small></h3><div class="list">${g.map(s=>row(s,(s.above?'เหนือ':'ใต้')+'เส้น '+pct(s.dist))).join('')}</div>`:''}).join('')}
+    <p class="note">${srcNote()} · ระดับเตือนเป็นการคำนวณจากราคาปิดรายสัปดาห์ ไม่ใช่สัญญาณให้ถือต่อหรือขาย</p>`;
+  }else if(view==='size'){
+    renderSize();
+  }else if(view==='lib'){
+    V.innerHTML=libHTML();
+  }else{
+    V.innerHTML=`<div class="learn"><p class="intro">วัฏจักรราคาหุ้นมี 4 ช่วง แอปนี้ใช้เกณฑ์ง่ายๆ จากหนังสือเพื่อแยกแต่ละช่วง ให้คุณฝึกดูกราฟเองได้</p>
+    <div class="st c1"><h3>Stage 1 · สะสม</h3><p>ราคาวิ่งออกข้างรอบ Magic line ที่เริ่มแบนราบ หลังผ่านช่วงขาลงมา</p></div>
+    <div class="st c2"><h3>Stage 2 · ขาขึ้น</h3><p>ราคาอยู่เหนือ Magic line และเส้นชี้ขึ้น ช่วงที่หนังสือเน้นมากที่สุด</p></div>
+    <div class="st c3"><h3>Stage 3 · แจกจ่าย</h3><p>หลังขาขึ้น ราคาเริ่มแกว่งรอบเส้นที่แบนลง</p></div>
+    <div class="st c4"><h3>Stage 4 · ขาลง</h3><p>ราคาอยู่ใต้ Magic line และเส้นชี้ลง</p></div>
+    <h3>เกณฑ์ที่ใช้คำนวณ</h3>
+    <p>Magic line = ค่าเฉลี่ยราคาปิด 30 สัปดาห์ · ความชัน = การเปลี่ยนแปลงของเส้นใน 5 สัปดาห์ (มากกว่า +1.5% ถือว่าชี้ขึ้น ต่ำกว่า −1.5% ถือว่าชี้ลง) · New High = ราคาปิดรายสัปดาห์สูงกว่าจุดสูงสุดของ 52 สัปดาห์ก่อนหน้า (เพิ่งทำ = ภายใน 4 สัปดาห์, ใกล้ทำ = ห่างไม่เกิน 5%, ครั้งแรกในรอบ 6 เดือน = ไม่เคยทำใน 26 สัปดาห์ก่อนหน้า) · ⚠1–4 ข้างป้าย Stage = ระดับสัญญาณเตือนกระบวนท่าขายสลายอีโก้ · วอลุ่มยืนยัน = มากกว่าค่าเฉลี่ย 10 สัปดาห์ 1.5 เท่า</p>
+    <h3>RS Rank และเส้น RS</h3>
+    <p><b>RS Rank (1–99)</b> คะแนนผลตอบแทนถ่วงน้ำหนัก 40% ของ 3 เดือนล่าสุด และ 20% ของ 6, 9, 12 เดือน แล้วจัดอันดับเทียบหุ้นทุกตัวในแอป RS 90 แปลว่าแรงกว่าหุ้นราว 90% ในกลุ่ม</p>
+    <p><b>เส้น RS</b> = ราคาหุ้น ÷ ดัชนี SET ถ้าเส้นนี้อยู่เหนือค่าเฉลี่ย 52 สัปดาห์ของตัวเอง แปลว่าช่วงหลังหุ้นแรงกว่าตลาด (Mansfield RS)</p>
+    <h3>กระบวนท่าขายสลายอีโก้ 4 ระดับ</h3>
+    <svg viewBox="0 0 340 170" style="width:100%;max-width:520px;display:block;margin:6px 0" role="img" aria-label="แผนภาพจุดเตือน 4 ระดับ">
+      <path d="M10 160 C90 160 160 110 220 80 S300 60 335 110" fill="none" stroke="var(--lime)" stroke-width="2.5"/>
+      <path d="M14 158 L40 120 L52 132 L78 92 L90 106 L112 68 L124 84 L150 50 L168 30 L196 62 L222 44 L236 86 L262 128" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M262 128 l-4 -10 l10 4 z" fill="var(--ink)"/>
+      <line x1="14" y1="158" x2="200" y2="22" stroke="var(--mut)" stroke-dasharray="4 3"/>
+      <line x1="124" y1="84" x2="300" y2="56" stroke="var(--mut)" stroke-dasharray="2 3"/>
+      <g font-size="12" fill="var(--ink)" font-family="Kanit,sans-serif"><text x="204" y="22">(1) trendline</text><text x="252" y="50">(2) neckline</text><text x="242" y="80">(3)</text><text x="276" y="140">(4) Magic line</text></g>
+    </svg>
+    <p><b>(1) หลุด trendline</b> ราคาปิดต่ำกว่าเส้นที่ลากผ่านจุดต่ำสองจุดล่าสุดที่ยกตัวขึ้น · <b>(2) หลุด neckline</b> ราคาปิดต่ำกว่าจุดต่ำล่าสุด · <b>(3) ยืนยันกลับตัว</b> หลุด neckline หลังจากทำจุดสูงที่ต่ำลง (lower high) · <b>(4) หลุด Magic line</b> ราคาปิดต่ำกว่าเส้นค่าเฉลี่ย 30 สัปดาห์ จุดสูงต่ำในแอปหาจากราคาปิดรายสัปดาห์ที่สูงหรือต่ำกว่า 2 สัปดาห์ทั้งก่อนและหลัง</p>
+    <h3>ขนาดไม้กับการ stop loss</h3>
+    <p>แนวทางเพิ่มเติมจากผู้เขียน (ไม่ได้อยู่ในหนังสือ): ถ้าโดน stop loss แต่ละไม้ไม่ควรเสียเกิน 0.5% ของพอร์ต</p>
+    <p><b>จำนวนหุ้น = (พอร์ต × 0.5%) ÷ (ราคาซื้อ − จุด stop)</b> ตัวอย่าง พอร์ต 1,000,000 บาท ยอมเสียได้ 5,000 บาท ซื้อที่ 50 บาท stop ที่ 45 บาท เสียหุ้นละ 5 บาท จึงซื้อได้ 1,000 หุ้น เป็นเงิน 50,000 บาท หรือ 5% ของพอร์ต ถ้าราคาลงไปถึง stop จะเสีย 5,000 บาท หรือ 0.5% พอดี</p>
+    <p>เกณฑ์เหล่านี้เป็นตัวช่วยฝึกอ่านกราฟ ไม่ได้คาดการณ์ราคาในอนาคต</p>
+    <a class="book" href="https://m.me/ZyoBooks" target="_blank" rel="noopener">อ่านแนวคิดเต็มในหนังสือ "หุ้นขาขึ้นรอบใหญ่"<small>สั่งหนังสือ: ทักแชทเพจ Zyo Books ทาง Messenger</small></a></div>`;
+  }
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){view=b.dataset.v;render();scrollTo({top:document.querySelector('.tabs').offsetTop})}});
+V.addEventListener('click',e=>{const f=e.target.closest('.chip');if(f){filt=+f.dataset.f;render();return}const r=e.target.closest('.row');if(r)openSheet(S.find(s=>s.code===r.dataset.c))});
+
+const C={port:1000000,risk:.5,entry:50,stop:45,fee:.17};
+try{const sv=JSON.parse(localStorage.getItem('hkr-size')||'{}');if(sv.port>0)C.port=sv.port;if(sv.fee>=0)C.fee=sv.fee}catch(e){}
+const fmt=(x,d=0)=>x.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+function renderSize(){
+  V.innerHTML=`<p class="intro">แบบฝึกคิดเรื่องขนาดไม้ ให้ไม่เสียเกิน <b>0.5% ของพอร์ต</b> ต่อไม้เมื่อราคาลงถึงจุด stop loss ตัวเลขตั้งต้นเป็นตัวอย่างสมมติ ไม่ได้ผูกกับหุ้นตัวใด ลองเปลี่ยนตัวเลขเพื่อดูว่าระยะ stop มีผลกับขนาดไม้อย่างไร<br><small>แนวทางเพิ่มเติมจากผู้เขียน ไม่ได้อยู่ในหนังสือ</small></p>
+  <style>.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form label{font-size:14px;color:var(--mut);display:grid;gap:4px}.form input{min-height:46px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}.full{grid-column:1/-1}.qb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.qb button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}.res{background:#0b0b0b;color:#f2f2f2;border-radius:14px;padding:16px;margin:14px 0}.res .big{font-family:Kanit,sans-serif;font-size:clamp(30px,8vw,42px);color:var(--limebg);line-height:1.1}.res dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:12px 0 0;font-size:15px}.res dd{margin:0;text-align:right;white-space:nowrap;font-weight:600}.res dt{color:#bdbdbd}.rst{min-height:44px;margin-top:14px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px}.gap{border:2px solid var(--red);border-radius:12px;padding:10px 12px;font-size:14.5px}.mx{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.mx td,.mx th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}.mx th:first-child,.mx td:first-child{text-align:left}</style>
+  <div class="form">
+    <label class="full">ขนาดพอร์ตสมมติ (บาท)<input id="f-port" inputmode="decimal" value="${C.port}"></label>
+    <label class="full">ความเสี่ยงต่อไม้: <b id="rv" style="color:var(--ink)">${C.risk.toFixed(2)}%</b> ของพอร์ต (สูงสุด 0.5%)<input id="f-risk" type="range" min="0.1" max="0.5" step="0.05" value="${C.risk}" style="padding:0;min-height:36px;accent-color:var(--lime)"></label>
+    <label>ราคาซื้อสมมติ (บาท)<input id="f-entry" inputmode="decimal" value="${C.entry}"></label>
+    <label>จุด stop loss สมมติ (บาท)<input id="f-stop" inputmode="decimal" value="${C.stop}"></label>
+    <label class="full">ค่าคอมฯ + VAT ต่อขา (%)<input id="f-fee" inputmode="decimal" value="${C.fee}"></label>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="gap"><b class="no">ระวัง:</b> ถ้าราคาเปิดกระโดดต่ำกว่าจุด stop (gap down) หรือหุ้นสภาพคล่องต่ำ ขาดทุนจริงอาจเกิน 0.5% ได้ และจำนวนหุ้นปัดลงเป็นหลัก 100 หุ้น (1 board lot)</div>
+  <h3 style="font-size:17px;margin:18px 0 4px">ระยะ stop กว้างขึ้น ไม้ต้องเล็กลง</h3>
+  <table class="mx"><thead><tr><th>ระยะ stop</th><th>ขนาดไม้ (% พอร์ต)</th><th>เงินลงทุน</th></tr></thead><tbody id="mx"></tbody></table>
+  <button class="rst" id="rst">กลับไปใช้ตัวเลขตัวอย่าง</button>
+  <p class="note">แบบฝึกนี้ช่วยให้เห็นความสัมพันธ์ระหว่างระยะ stop กับขนาดไม้เท่านั้น ไม่ได้บอกว่าควรซื้อหุ้นตัวใด หรือควรวาง stop ที่ราคาเท่าไร</p>`;
+  const num=id=>parseFloat(String(document.getElementById(id).value).replace(/,/g,''));
+  const calc=()=>{
+    C.port=num('f-port');C.risk=num('f-risk');C.entry=num('f-entry');C.stop=num('f-stop');C.fee=num('f-fee')||0;
+    document.getElementById('rv').textContent=C.risk.toFixed(2)+'%';
+    try{localStorage.setItem('hkr-size',JSON.stringify({port:C.port,fee:C.fee}))}catch(e){}
+    const r=document.getElementById('res'),riskB=C.port*C.risk/100;
+    document.getElementById('mx').innerHTML=[3,5,8,10,15,20].map(d=>{const w=Math.min(100,C.risk/d*100);return`<tr><td>${d}%</td><td>${w.toFixed(1)}%</td><td>${C.port>0?fmt(C.port*w/100):'–'} บ.</td></tr>`}).join('');
+    if(!(C.port>0&&C.entry>0&&C.stop>0)){r.innerHTML='<p style="margin:0">กรอกขนาดพอร์ต ราคาซื้อ และจุด stop loss ให้ครบ</p>';return}
+    if(C.stop>=C.entry){r.innerHTML='<p style="margin:0">จุด stop loss ต้องต่ำกว่าราคาซื้อ</p>';return}
+    const per=C.entry-C.stop+(C.entry+C.stop)*C.fee/100;let sh=Math.floor(riskB/per/100)*100,cap=false;
+    if(sh*C.entry>C.port){sh=Math.floor(C.port/C.entry/100)*100;cap=true}
+    const val=sh*C.entry,loss=sh*per,dpc=(C.entry-C.stop)/C.entry*100;
+    r.innerHTML=sh<100?`<div class="big">ไม่ถึง 100 หุ้น</div><p style="margin:8px 0 0">ระยะ stop ${dpc.toFixed(1)}% กว้างเกินไปสำหรับเงินเสี่ยง ${fmt(riskB)} บาท จึงซื้อได้ไม่ถึง 1 board lot</p>`
+    :`<div style="color:#bdbdbd;font-size:14px">จำนวนหุ้นสูงสุดตามกรอบความเสี่ยง</div><div class="big">${fmt(sh)} หุ้น</div>
+    <dl><dt>เงินที่ยอมเสียได้ (${C.risk.toFixed(2)}%)</dt><dd>${fmt(riskB)} บ.</dd><dt>ระยะ stop</dt><dd>${dpc.toFixed(1)}%</dd><dt>เสียต่อหุ้น รวมค่าธรรมเนียม</dt><dd>${fmt(per,2)} บ.</dd><dt>เงินลงทุนไม้นี้</dt><dd>${fmt(val)} บ. (${(val/C.port*100).toFixed(1)}%)</dd><dt>ถ้าราคาลงถึง stop จะเสีย</dt><dd style="color:#ff6b6b">${fmt(loss)} บ. (${(loss/C.port*100).toFixed(2)}%)</dd></dl>${cap?'<p style="margin:10px 0 0;color:#e8c547">จำกัดไว้ที่เงินในพอร์ตทั้งหมด ไม่ใช้เงินกู้</p>':''}`;
+  };
+  V.querySelectorAll('.form input').forEach(i=>i.addEventListener('input',calc));
+  document.getElementById('rst').onclick=()=>{Object.assign(C,{port:1000000,risk:.5,entry:50,stop:45,fee:.17});renderSize()};
+  calc();
+}
+
+const sheet=document.getElementById('sheet'),panel=document.getElementById('panel');let ro;
+function openSheet(s){
+  const crit=[[s.above,'ราคาอยู่เหนือ Magic line ('+pct(s.dist)+')'],[s.slope>1.5,'Magic line ชี้ขึ้น (5 สัปดาห์ '+pct(s.slope)+')'],[s.nhWk!=null,s.nhWk!=null?'ทำ New High 52 สัปดาห์'+(s.nhWk?' เมื่อ '+s.nhWk+' สัปดาห์ก่อน':' สัปดาห์นี้')+(s.first?' (ครั้งแรกในรอบ 6 เดือน)':''):'ยังไม่ทำ New High 52 สัปดาห์ (ห่างจุดสูงสุด '+pct(s.fromHi)+')'],[s.volOk,'วอลุ่มสัปดาห์ล่าสุดมากกว่าค่าเฉลี่ย 1.5 เท่า'],[s.rs>=70,'RS Rank '+s.rs+' (เกณฑ์ศึกษา 70 ขึ้นไป)'],[s.mrs>0,'เส้น RS เหนือค่าเฉลี่ย 52 สัปดาห์ = แรงกว่าดัชนี ('+pct(s.mrs)+')']];
+  const msg={1:'ราคาเคลื่อนไหวรอบเส้นที่แบนราบ เข้าลักษณะช่วงสะสมตามเกณฑ์',2:'ราคาอยู่เหนือเส้นที่ชี้ขึ้น เข้าลักษณะช่วงขาขึ้นตามเกณฑ์',3:'ราคาแกว่งรอบเส้นที่เริ่มแบนหลังขาขึ้น เข้าลักษณะช่วงแจกจ่ายตามเกณฑ์',4:'ราคาอยู่ใต้เส้นที่ชี้ลง เข้าลักษณะช่วงขาลงตามเกณฑ์'}[s.st];
+  const chs=[...CH[s.st],...(s.nhWk!=null||s.fromHi>=-5?CH.high:[]),...(s.st===2?CH.hold:[])].filter((c,i,a)=>a.indexOf(c)===i).slice(0,3);
+  panel.innerHTML=`<div class="ph"><div><h2>${esc(s.code)}</h2><div class="meta" style="color:var(--mut)">${esc(s.sect)} · ราคาปิด ${s.last.toFixed(2)} บ. · ${DEMO?'ข้อมูลจำลอง':'ณ '+esc(ASOF)}</div></div><button class="x" id="cl" aria-label="ปิด">✕</button></div>
+  <div class="fig"><svg id="ch" role="img" aria-label="กราฟราคารายสัปดาห์กับ Magic line"></svg></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>ราคาปิดรายสัปดาห์</span><span><i style="background:var(--lime)"></i>Magic line (30 สัปดาห์)</span><span><i style="background:var(--s3)"></i>trendline</span><span><i style="background:var(--s4)"></i>neckline</span></div>
+  <div class="status c${s.st}"><b>สถานะตามเกณฑ์: ${SN[s.st]}</b><span>${msg}</span></div>
+  <p style="margin:0 0 10px">ผลตอบแทน 52 สัปดาห์เทียบดัชนี ${esc(IXNAME)}: <b class="${s.vsIdx>=0?'ok':'no'}">${pct(s.vsIdx)}</b> · เส้น RS 4 สัปดาห์ล่าสุด${s.rsUp?'ชี้ขึ้น':'ชี้ลง'}</p>
+  <h3 style="font-size:17px">ผ่านเกณฑ์ข้อไหนบ้าง</h3>
+  <ul class="crit">${crit.map(([ok,t])=>`<li><span class="${ok?'ok':'no'}">${ok?'✓':'✕'}</span><span>${esc(t)}</span></li>`).join('')}</ul>
+  <h3 style="font-size:17px;margin-top:14px">กระบวนท่าขายสลายอีโก้: ถึงระดับไหนแล้ว</h3>
+  <ul class="crit">${[[s.ex.t1,'(1) หลุด trendline'+(s.ex.tl?' ('+s.ex.tl.at(s.p.length-1).toFixed(2)+' บ.)':' — ยังลากเส้นไม่ได้')],[s.ex.t2,'(2) หลุด neckline'+(s.ex.neck!=null?' ('+s.ex.neck.toFixed(2)+' บ.)':'')],[s.ex.t3,'(3) ยืนยันกลับตัว: หลุด neckline หลังทำ lower high'],[s.ex.t4,'(4) หลุด Magic line ('+s.mL.toFixed(2)+' บ.)']].map(([on,t])=>`<li><span class="${on?'no':'ok'}">${on?'!':'–'}</span><span>${esc(t)}${on?' <b class="no">เกิดแล้ว</b>':''}</span></li>`).join('')}</ul>
+  <h3 style="font-size:17px;margin-top:14px">อ่านต่อในหนังสือ</h3>
+  <p class="chs">เกณฑ์ของหุ้นตัวนี้อธิบายไว้ในบท ${chs.map(c=>`<span>${esc(c)}</span>`).join('')}</p>
+  <a class="buy" href="https://m.me/ZyoBooks" target="_blank" rel="noopener">อ่านเต็ม ๆ ในหนังสือ หุ้นขาขึ้นรอบใหญ่ →<small>ทักแชทเพจ Zyo Books ทาง Messenger</small></a>
+  <p class="mini">ข้อมูลเพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำให้ซื้อหรือขาย</p>`;
+  sheet.classList.add('on');document.body.style.overflow='hidden';
+  const svg=document.getElementById('ch');
+  const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,p=s.p.slice(-70),m=s.m.slice(-70),vals=[...p,...m.filter(y=>y!=null)],lo=Math.min(...vals),hi=Math.max(...vals),pad=12,X=i=>pad+i/(p.length-1)*(W-pad*2),Y=y=>H-pad-(y-lo)/(hi-lo||1)*(H-pad*2-14);
+    const path=a=>a.map((y,i)=>y==null?'':((i&&a[i-1]!=null?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1))).join('');
+    svg.innerHTML=`<line x1="${pad}" x2="${W-pad}" y1="${Y(s.top52)}" y2="${Y(s.top52)}" stroke="var(--mut)" stroke-dasharray="2 4"/><text x="${pad}" y="${Y(s.top52)-5}" fill="var(--mut)" font-size="12">สูงสุด 52 สัปดาห์</text>${(()=>{const o=s.p.length-p.length,L=s.p.length-1,e=s.ex;let t='';if(e.tl&&e.tl.a>=o)t+=`<line x1="${X(e.tl.a-o)}" y1="${Y(s.p[e.tl.a])}" x2="${X(L-o)}" y2="${Y(e.tl.at(L))}" stroke="var(--s3)" stroke-width="1.8" stroke-dasharray="6 4"/>`;if(e.neckI!=null&&e.neckI>=o)t+=`<line x1="${X(e.neckI-o)}" y1="${Y(e.neck)}" x2="${X(L-o)}" y2="${Y(e.neck)}" stroke="var(--s4)" stroke-width="1.8" stroke-dasharray="2 3"/>`;return t})()}<path d="${path(m)}" fill="none" stroke="var(--lime)" stroke-width="2.5"/><path d="${path(p)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="${X(p.length-1)}" cy="${Y(p[p.length-1])}" r="4" fill="var(--ink)"/>`};
+  ro=new ResizeObserver(draw);ro.observe(svg);
+  document.getElementById('cl').onclick=closeSheet;document.getElementById('cl').focus();
+}
+function closeSheet(){sheet.classList.remove('on');document.body.style.overflow='';if(ro)ro.disconnect()}
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('on'))closeSheet()});
+
+const gate=document.getElementById('gate');let seen=false;
+try{seen=localStorage.getItem('hkr-accept')==='1'}catch(e){}
+if(!seen)gate.classList.add('on');
+function setSrc(d){
+  const bar=document.getElementById('src'),m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(ASOF);
+  let label=ASOF,old=false;
+  if(m){const dt=new Date(+m[3],+m[2]-1,+m[1]);label=dt.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});old=(Date.now()-dt.getTime())/864e5>10}
+  bar.className='src '+(old?'old':'live');
+  document.getElementById('srcT').textContent='ข้อมูลล่าสุด ณ วันที่ '+label+(old?' · ข้อมูลยังไม่ได้อัปเดตเกิน 10 วัน':'');
+  document.getElementById('srcS').textContent='ราคาปิดรายสัปดาห์ของหุ้นไทย '+S.length+' ตัว จาก '+String(d.source||'Yahoo Finance').split(' (')[0]+' · เทียบกับดัชนี '+IXNAME+' · ระบบอัปเดตทุกเช้าวันเสาร์ ข้อมูลอาจล่าช้าหรือคลาดเคลื่อนได้';
+}
+let BOOKS=null;
+function libHTML(){
+  if(!BOOKS)return `<p class="intro">กำลังโหลดห้องสมุด…</p>`;
+  const B=BOOKS.books||[],byId=Object.fromEntries(B.map(b=>[b.id,b]));
+  const card=b=>`<details class="bk"><summary><b>${esc(b.title)}${b.tag?`<span class="tg">${esc(b.tag)}</span>`:''}</b><small>${esc(b.author)}${b.step?` · ขั้นที่ ${b.step} ในเส้นทาง`:''}</small></summary>
+    <p class="nt">${esc(b.note||'')}</p>
+    ${(b.sections||[]).map(c=>`<h4>${esc(c.name)}</h4><ul>${(c.items||[]).map(i=>`<li>${esc(Array.isArray(i)?i[0]:i)}</li>`).join('')}</ul>`).join('')}
+  </details>`;
+  return `<div class="lib">
+  <p class="intro">หัวข้อที่น่าสนใจจากหนังสือของ Zyo Books ทั้ง ${B.length} เล่ม แตะที่ชื่อหนังสือเพื่อดูหัวข้อในเล่ม</p>
+  <h3>เส้นทางการเทรด 5 ขั้น</h3>
+  <p class="intro" style="margin-bottom:6px">ลำดับการอ่านที่ผู้เขียนแนะนำ เริ่มจากยอมรับจุดต่ำสุดของตัวเอง แล้ววนกลับไปสู่เป้าหมาย "นักเทรดฮีโร่"</p>
+  <ol class="jr">${(BOOKS.journey||[]).map(j=>`<li><b class="n">${j.step}</b><div>${esc(j.name)}${j.en?` <small style="display:inline">(${esc(j.en)})</small>`:''}<small>${esc((byId[j.book]||{}).title||'')}</small></div></li>`).join('')}</ol>
+  <h3>สัดส่วนความสำคัญ 60 / 30 / 10</h3>
+  <p class="intro" style="margin-bottom:0">กลยุทธ์หาหุ้นสำคัญแค่ 10% ที่เหลือคือจิตวิทยา การบริหารความเสี่ยง และการบริหารเงินทุน · รอด ก่อน รวย</p>
+  ${(BOOKS.groups||[]).map(g=>`<p class="grp"><span>${esc(g.pct)}</span>${esc(g.name)}</p>${B.filter(b=>b.group===g.id).map(card).join('')}`).join('')}
+  <p class="note">หนังสือเล่ม สั่งได้จากปุ่มท้ายหน้า · eBook มีที่ <a href="${esc(BOOKS.ebook||'https://www.mebmarket.com')}" target="_blank" rel="noopener" style="color:var(--lime)">mebmarket.com</a></p>
+  </div>`;
+}
+fetch('books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.books)){BOOKS=d;if(view==='lib')render()}}).catch(()=>{});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.stocks||!d.index)return;const b=build(d.stocks,d.index.p);if(!b.length)return;S=b;DEMO=false;IXNAME=String(d.index.name||'SET');ASOF=String(d.asof||'');setSrc(d);render()}).catch(()=>{});
+document.getElementById('acc').onclick=()=>{try{localStorage.setItem('hkr-accept','1')}catch(e){}gate.classList.remove('on')};
+render();
+}
+</script>
+</body>
+</html>
