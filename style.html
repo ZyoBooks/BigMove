@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สไตล์นักเทรดของคุณ · แบบทดสอบฟรี 16 ข้อ</title>
+<meta name="description" content="แบบทดสอบฟรีเพื่อการศึกษา 16 ข้อ ดูว่าคุณเด่นด้านไหนใน 8 ทักษะนักเทรด: วินัย กล้า Cut Loss รอเป็น Risk/Reward คุมความเสี่ยง คุมอารมณ์ ปรับตัว และสมดุลชีวิต">
+<meta property="og:title" content="สไตล์นักเทรดของคุณ คืออะไร?">
+<meta property="og:description" content="แบบทดสอบฟรี 16 ข้อ จาก Zyo Books · 8 ทักษะที่นักเทรดตอบตรงกันว่าสำคัญ">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ครูที่ใจเย็น ชัดเจน ไม่ชี้นำ — แบบทดสอบให้รู้จักตัวเอง ไม่ใช่ห้องค้า
+   COLOUR and TYPE: ดำ #0b0b0b, เขียว #a6e22e, ขาว; แดง #e0201b เฉพาะคำเตือน; Kanit 800 + Sarabun
+   LAYOUT: คอลัมน์เดียวแบบแอปมือถือ กว้างสุด 720px คำเตือนบนสุด */
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#161616;--ink:#f2f2f2;--mut:#a3a3a3;--line:#2a2a2a;--lime:#a6e22e;--red:#e0201b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Kanit,Sarabun,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.warn{background:var(--red);color:#fff;padding:14px 0 12px;border-bottom:4px solid #8f0f0b}
+.warn h2{font-size:clamp(19px,5vw,26px);font-weight:800;margin-bottom:4px}
+.warn p{margin:0;font-size:14.5px;line-height:1.5}
+
+.hero{padding:22px 0 6px}
+.hero h1{font-size:clamp(34px,9.5vw,50px);font-weight:800;color:var(--lime);letter-spacing:-.5px}
+.hero .sub{color:#bdbdbd;margin:8px 0 0;font-size:15.5px}
+.free{display:inline-block;margin:12px 0 0;padding:5px 12px;border-radius:10px;border:1px solid var(--lime);color:var(--lime);font-size:14px}
+
+main{padding:10px 0 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--lime);color:#0b0b0b;font-family:Kanit,sans-serif;font-weight:600;font-size:18px;margin-top:14px;text-align:center;text-decoration:none;padding:13px 14px;line-height:1.3}
+.btn.ghost{background:none;color:var(--lime);border:2px solid var(--lime)}
+.btn.plain{background:none;color:var(--mut);border:1px solid var(--line);font-size:16px;min-height:48px}
+.skills{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.skills li{background:#101010;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font-size:14px;line-height:1.3}
+.skills b{display:block;font-family:Kanit,sans-serif;font-weight:600;font-size:15.5px;color:var(--lime)}
+.muted{color:var(--mut);font-size:14.5px}
+
+/* quiz */
+.prog{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .25s}
+.prog span{font-family:Kanit,sans-serif;font-size:14px;color:var(--mut);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-bottom:10px}
+.q{font-family:Kanit,sans-serif;font-weight:600;font-size:clamp(20px,5.4vw,25px);line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:start;min-height:58px;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:#101010;font-size:16.5px;line-height:1.45;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#4a4a4a}
+.opt[aria-pressed=true]{border-color:var(--lime);background:#1b2410}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.link{background:none;border:0;color:var(--mut);min-height:44px;padding:0 4px;font-size:15px}
+
+/* result */
+.type{font-size:14px;color:var(--mut);margin:0 0 4px}
+.rt{font-size:clamp(28px,8vw,40px);font-weight:800;color:var(--lime)}
+.rd{margin:10px 0 0;font-size:16px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.duo div{border-radius:14px;padding:12px;border:1px solid var(--line);background:#101010}
+.duo small{display:block;color:var(--mut);font-size:13px}
+.duo b{font-family:Kanit,sans-serif;font-weight:600;font-size:18px;line-height:1.25;display:block;margin-top:2px}
+.duo .up b{color:var(--lime)}
+.rows{display:grid;gap:9px;margin-top:16px}
+.r{display:grid;grid-template-columns:112px minmax(0,1fr) 42px;align-items:center;gap:8px;font-size:14.5px}
+.r .t{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.r .t i{display:block;height:100%;border-radius:99px;background:#5d7f1d}
+.r.hi .t i{background:var(--lime)}
+.r.hi span:first-child{color:var(--lime);font-weight:600}
+.r b{font-family:Kanit,sans-serif;font-weight:600;text-align:end}
+h3.sec{font-size:20px;margin:24px 0 8px}
+.tip{border-left:4px solid var(--lime);padding:2px 0 2px 12px;margin:10px 0}
+.tip p{margin:0 0 6px}
+.read{margin:8px 0 0;padding-left:18px}.read li{margin:3px 0;font-size:15px}
+.read small{color:var(--mut)}
+details.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:12px}
+details.ex summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-family:Kanit,sans-serif;font-weight:600;font-size:16px}
+details.ex ol{margin:0 0 14px;padding-left:22px}
+details.ex li{margin:0 0 12px;font-size:15px}
+details.ex li b{display:block;font-weight:600}
+details.ex li span{color:var(--mut)}
+.friend{border:2px dashed var(--lime);border-radius:16px;padding:14px;margin-bottom:14px}
+.shareimg{display:block;width:100%;max-width:360px;margin:14px auto 0;border-radius:12px;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lime);color:#0b0b0b;padding:10px 16px;border-radius:12px;font-family:Kanit,sans-serif;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.on{opacity:1}
+.mini{font-size:13px;color:#ff8a86;margin-top:16px;font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px}
+.buy{display:block;min-height:52px;padding:12px 16px;border-radius:12px;background:var(--lime);color:#0b0b0b;text-decoration:none;font-family:Kanit,sans-serif;font-weight:600;font-size:18px;line-height:1.3;margin-top:10px}
+.buy small{display:block;font-family:Sarabun,sans-serif;font-weight:400;font-size:13.5px;color:#26330a}
+.back{display:block;margin-top:10px;color:var(--lime);font-size:15px}
+
+.sheet{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.7);display:none;align-items:center;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;margin:16px;max-width:520px;padding:20px 18px 22px;max-height:92vh;overflow-y:auto}
+.panel h2{color:var(--red);font-size:24px;margin-bottom:8px}
+.panel p{margin:0 0 10px}
+.accept{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:Kanit,sans-serif;font-size:17px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<section class="warn" role="alert">
+  <div class="wrap">
+    <h2>⚠ เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</h2>
+    <p>แบบทดสอบนี้ใช้สถานการณ์สมมติเพื่อให้รู้จักนิสัยการเทรดของตัวเอง ไม่ใช่การประเมินทางจิตวิทยา และไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหลักทรัพย์ใด ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. การลงทุนมีความเสี่ยง</p>
+  </div>
+</section>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>สไตล์นักเทรดของคุณ</h1>
+    <p class="sub">16 สถานการณ์ · 8 ทักษะ · ใช้เวลาราว 3 นาที</p>
+    <p class="free">ฟรี ไม่ต้องสมัครสมาชิก ผลเก็บในเครื่องของคุณเท่านั้น</p>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <p class="muted">8 ทักษะในแบบทดสอบนี้มาจากคำตอบที่นักเทรดพูดซ้ำกันมากที่สุด ในโพสต์ "ฉันมีทักษะเทรดอะไรที่มากกว่านักเทรดคนอื่น 100 คน" ของเพจ Zyo Books · <b>รอด ก่อน รวย</b></p>
+    <a class="back" href="./">← ไปแอป BigMove (ฝึกอ่านกราฟ ฝึกคำนวณความเสี่ยง ห้องสมุด)</a>
+    <a class="buy" href="https://m.me/ZyoBooks" target="_blank" rel="noopener">อ่านต่อในหนังสือของเซียว จับอิดนึ้ง →<small>สั่งหนังสือ: ทักแชทเพจ Zyo Books ทาง Messenger · eBook ที่ mebmarket.com</small></a>
+  </div>
+</footer>
+
+<div class="sheet" id="gate" role="dialog" aria-modal="true" aria-label="ข้อตกลงก่อนใช้งาน"><div class="panel">
+  <h2>ก่อนเริ่มทำแบบทดสอบ</h2>
+  <p>แบบทดสอบนี้เป็น<b>เครื่องมือประกอบการศึกษา</b>ให้คุณสำรวจนิสัยการเทรดของตัวเองผ่านสถานการณ์สมมติ ตัวเลขทุกตัวเป็นตัวเลขสมมติ</p>
+  <p>ผลลัพธ์<b>ไม่ใช่การวัดความสามารถทางวิชาชีพ ไม่ใช่การประเมินทางจิตวิทยา และไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหุ้นตัวใด</b> ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. และไม่รับผิดชอบต่อผลการลงทุนของผู้ใช้</p>
+  <button class="accept" id="acc">ฉันเข้าใจและยอมรับ</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const URL_SITE='zyobooks.github.io/BigMove/style.html';
+const SK=[
+ {k:'disc',n:'วินัย',s:'ทำตามแผน แม้ไม่มีใครเห็น',type:'นักเทรดสายวินัยเหล็ก',
+  d:'คุณเคารพแผนที่เขียนไว้มากกว่าอารมณ์ตอนตลาดเปิด และกลับมาทบทวนตัวเองสม่ำเสมอ นี่คือฐานของทุกทักษะที่เหลือ',
+  tip:'เขียนแผนสั้นๆ ก่อนเข้าทุกไม้ (จุดเข้า จุดตัดขาดทุน ขนาดไม้) แล้วจดบันทึกหลังปิดตลาดว่าทำตามแผนหรือไม่ เริ่มจากวันละ 3 บรรทัดก็พอ',
+  read:[['วินัยนักเทรด','แผนการเทรด กับ วินัย'],['วินัยนักเทรด','บันทึกการเทรดช่วยรักษาวินัย'],['วินัยนักเทรด','เคล็ด 11 ข้อ บอกตัวเองให้มีวินัยในการเทรดมากขึ้น']]},
+ {k:'cut',n:'กล้า Cut Loss',s:'ตัดขาดทุนเล็ก ก่อนกลายเป็นแผลใหญ่',type:'นักเทรดใจเด็ด ตัดขาดทุนไว',
+  d:'คุณยอมรับว่าการขาดทุนเล็กๆ เป็นต้นทุนของธุรกิจการเทรด ไม่ใช่ความล้มเหลว จึงไม่ปล่อยให้แผลเล็กลามเป็นแผลใหญ่',
+  tip:'ตั้งจุดตัดขาดทุนก่อนกดซื้อทุกครั้ง และตั้งกฎกับตัวเองว่า "เลื่อนขึ้นได้ ห้ามเลื่อนลง" ลองถามตัวเองเสมอว่า ถ้าวันนี้ยังไม่มีหุ้นตัวนี้ จะซื้อที่ราคานี้ไหม',
+  read:[['ความรู้หุ้นมูลค่า 1 ล้านบาท','Stop loss ง่ายขึ้นแน่ แค่คิดแบบนี้!'],['ความรู้หุ้นมูลค่า 1 ล้านบาท','ยิ่งเปอร์เซ็นต์ติดลบเยอะ ยิ่งตัดใจขายหุ้นออกลำบาก'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','ตัดขาดทุนแบบทำธุรกิจ']]},
+ {k:'wait',n:'รอเป็น',s:'อยู่เฉยๆ ก็เป็นการลงทุน',type:'นักเทรดนักซุ่ม รอเป็น',
+  d:'คุณไม่จำเป็นต้องอยู่ในตลาดตลอดเวลา และไม่หวั่นไหวกับกำไรของคนอื่น คุณรอจังหวะที่โอกาสมากกว่าความเสี่ยง',
+  tip:'กำหนดเงื่อนไขเข้าเทรดเป็นข้อๆ ถ้าไม่ครบ ให้ถือว่า "ถือเงินสด" คือการตัดสินใจที่ดีแล้ว ใช้ช่วงตลาดเงียบฝึกอ่านกราฟและทบทวนบันทึกแทนการคันมือ',
+  read:[['ความรู้หุ้นมูลค่า 1 ล้านบาท','การรอคอยมีมูลค่ามหาศาล'],['วินัยนักเทรด','ความอดทน เป็นวินัยที่ทำยากที่สุด'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Sit Out Power อยู่เฉย ๆ ก็เป็นการลงทุน']]},
+ {k:'rr',n:'คิดแบบ Risk/Reward',s:'คุ้มค่อยเล่น',type:'นักเทรดสายคำนวณ คุ้มค่อยเล่น',
+  d:'คุณมองทุกไม้เป็นเกมความน่าจะเป็น ชั่งกำไรที่เป็นไปได้กับความเสี่ยงก่อนเข้าเสมอ และเข้าใจว่าชนะบ่อยไม่ได้แปลว่ากำไร',
+  tip:'ก่อนเข้าทุกไม้ เขียนตัวเลข 2 ตัว: ถ้าผิดจะเสียกี่บาท ถ้าถูกน่าจะได้กี่บาท ถ้าอัตราส่วนไม่คุ้ม ก็ไม่ต้องเข้า แล้วเก็บสถิติ Win Rate ของตัวเองไว้ดูภาพรวม',
+  read:[['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Risk : Reward คำนวณยังไง?'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Win Rate กับ Risk : Reward'],['วินัยนักเทรด','คิดในมุม Risk/Reward กับ Win Rate ช่วยสร้างวินัย']]},
+ {k:'risk',n:'คุมความเสี่ยง',s:'รอด ก่อน รวย',type:'นักเทรดสายรอดก่อนรวย',
+  d:'คุณรู้ว่าความเสี่ยงคือตัวแปรที่ควบคุมได้มากที่สุด จึงจำกัดเงินที่ยอมเสียต่อไม้ และไม่ทุ่มหมดหน้าตักแม้จะมั่นใจแค่ไหน',
+  tip:'กำหนดว่าจะยอมเสียต่อไม้ไม่เกินกี่เปอร์เซ็นต์ของพอร์ต (ในแอป BigMove ฝึกที่ 0.5%) แล้วคำนวณจำนวนหุ้นจากตัวเลขนี้ ไม่ใช่จากความมั่นใจ',
+  read:[['ความรู้หุ้นมูลค่า 1 ล้านบาท','การควบคุมความเสี่ยง คือหน้าที่สำคัญอันดับหนึ่งของนักเทรดผู้มุ่งมั่น'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Position Size ที่ช่วยลดความเสี่ยง'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','ความเสี่ยง คือ ตัวแปรที่คุณควบคุมได้มากที่สุด']]},
+ {k:'mind',n:'คุมอารมณ์',s:'ใจนิ่ง ทั้งตอนแพ้และตอนชนะ',type:'นักเทรดใจนิ่ง',
+  d:'คุณไม่ให้ความแค้นหลังขาดทุนหรือความฮึกเหิมหลังกำไรมาตัดสินใจแทน คุณรู้ทันอีโก้ของตัวเอง',
+  tip:'ตั้งกฎหยุดพักเมื่อขาดทุนติดกันตามจำนวนไม้ที่กำหนด และลดขนาดไม้ลงหลังแพ้ติดกัน ส่วนหลังชนะติดกัน ให้กลับไปใช้ขนาดไม้ตามแผน ไม่ใช่ตามความรู้สึก',
+  read:[['จิตวิทยาการเทรด','อคติทางการเทรด ที่พบบ่อย'],['จิตวิทยาการเทรด','สูตรหายใจ ขจัดความเครียด ควบคุมอารมณ์'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Losing Streak ใครบริหารดี จะเป็นผู้ชนะ']]},
+ {k:'adapt',n:'ปรับตัว',s:'ยอมรับเมื่อภาพเปลี่ยน',type:'นักเทรดยืดหยุ่น อ่านเกมไว',
+  d:'คุณไม่ยึดติดกับความเชื่อเดิมเมื่อข้อมูลเปลี่ยน และรู้จักลดเกียร์เมื่อตลาดไม่เข้าทางระบบ',
+  tip:'เขียนไว้ล่วงหน้าว่า "ถ้าเกิดอะไรขึ้น ภาพที่ฉันคิดไว้ถือว่าผิด" และเมื่อระบบเสียติดกันในตลาดที่เปลี่ยนไป ให้ลดขนาดไม้และความถี่ก่อน แทนการเปลี่ยนระบบทันที',
+  read:[['จิตวิทยาการเทรด','เราจะเห็น แต่สิ่งที่เราอยากเห็นเท่านั้น'],['จิตวิทยาการเทรด','มองเกมการเทรด ตามความน่าจะเป็น'],['ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Circle of Competence']]},
+ {k:'life',n:'สมดุลชีวิต',s:'เล่นเกมยาว ต้องมีแรงเหลือ',type:'นักเทรดสมดุล เล่นเกมยาว',
+  d:'คุณไม่ให้จอหุ้นกินชีวิต ยังดูแลสุขภาพ การนอน และคนสำคัญ ซึ่งทำให้มีแรงอยู่ในเกมได้นานพอจะเก่งจริง',
+  tip:'กำหนดเวลาดูจอเป็นช่วงๆ ใช้การแจ้งเตือนแทนการเฝ้า และรักษากิจวัตรอย่างน้อย 1 อย่าง เช่น ออกกำลังกายหรือนอนให้พอ ไม่ว่าพอร์ตจะเป็นอย่างไร',
+  read:[['วินัยนักเทรด','วินัยกับสุขภาพ'],['จิตวิทยาการเทรด','การเทรด ไม่ได้ช่วยแก้ปัญหาทางการเงินของคุณ'],['จิตวิทยาการเทรด','หาหัวใจตัวเองให้เจอ']]}
+];
+// each question: skill, text, options [text, score 0-3], idea shown after
+const Q=[
+ ['disc','คุณวางแผนว่าจะซื้อเมื่อราคาผ่านจุดที่กำหนด แต่วันนี้หุ้นวิ่งเลยจุดนั้นไปแล้ว 6% คุณจะ...',
+  [['ไล่ซื้อเต็มไม้ทันที กลัวตกรถ',0],['ซื้อครึ่งไม้ไปก่อน พอให้ได้ลุ้น',1],['ปล่อยไป จดไว้ว่าพลาดจังหวะ แล้วรอจุดใหม่ตามแผน',3],['รอดูอีกสักพัก ถ้ายังแข็งค่อยซื้อ',1]],
+  'แผนที่ดีกำหนดทั้งจุดเข้าและความเสี่ยง การไล่ราคาทำให้จุดตัดขาดทุนห่างขึ้นและ Risk/Reward แย่ลงทันที'],
+ ['cut','หุ้นที่ถืออยู่ลงมาถึงจุดตัดขาดทุนที่วางไว้พอดี คุณ...',
+  [['เลื่อนจุดตัดลงไปอีกหน่อย ให้โอกาสมันอีกครั้ง',0],['ขายตามแผนทันที',3],['ขายครึ่งหนึ่ง ถือที่เหลือไว้ลุ้น',1],['รอดูราคาปิดวันนี้ก่อน ถ้ายังต่ำกว่าค่อยขาย',1]],
+  'จุดตัดขาดทุนที่เลื่อนได้ก็เหมือนไม่มีจุดตัด ถ้าจะใช้ราคาปิดเป็นเกณฑ์ ต้องเขียนไว้ในแผนตั้งแต่ก่อนเข้า'],
+ ['wait','ตลาดเงียบ ไม่มีหุ้นเข้าเงื่อนไขของคุณมา 3 สัปดาห์แล้ว คุณ...',
+  [['หงุดหงิด เลยหาหุ้นที่ "เกือบ" เข้าเงื่อนไขมาเล่นก่อน',0],['ลองเทรดไม้เล็กๆ ให้หายคันมือ',1],['ถือเงินสดไว้ ไม่เป็นไร',2],['ถือเงินสด และใช้เวลานี้ทบทวนบันทึกกับฝึกอ่านกราฟ',3]],
+  'การถือเงินสดก็เป็นสถานะหนึ่ง ช่วงที่ไม่มีโอกาสคือเวลาที่ดีที่สุดในการเตรียมตัวสำหรับโอกาสครั้งถัดไป'],
+ ['rr','ก่อนกดซื้อหุ้นสักตัว สิ่งแรกที่คุณดูคือ...',
+  [['ราคาน่าจะขึ้นไปได้ถึงไหน',1],['ข่าวและความเห็นในกลุ่มที่ติดตาม',0],['ถ้าผิดจะเสียเท่าไร และถ้าถูกจะได้คุ้มกับความเสี่ยงกี่เท่า',3],['กราฟสวยไหม',1]],
+  'ดูแค่ฝั่งกำไรทำให้ลืมราคาของความผิดพลาด นักเทรดที่อยู่รอดถามก่อนเสมอว่า "ถ้าผิด จะเสียเท่าไร"'],
+ ['risk','ทุนสมมติ 100,000 บาท คุณยอมเสียได้มากสุดต่อไม้เท่าไร',
+  [['ไม่ได้กำหนด แล้วแต่หุ้นแต่ละตัว',0],['ราว 5,000 บาท (5%)',1],['ราว 1,000 บาท (1%)',2],['ราว 500 บาท (0.5%)',3]],
+  'ยิ่งเสียต่อไม้น้อย ยิ่งทนแพ้ติดกันได้นาน ที่ 0.5% แพ้ติดกัน 10 ไม้ พอร์ตลดราว 5% แต่ที่ 5% พอร์ตหายไปราว 40%'],
+ ['mind','คุณขาดทุนติดกัน 4 ไม้ ไม้ถัดไปคุณจะ...',
+  [['เพิ่มขนาดไม้ เอาคืนให้ได้ในไม้เดียว',0],['เปลี่ยนไปใช้ระบบใหม่ทันที',1],['หยุดพัก ลดขนาดไม้ แล้วทบทวนว่าที่ผ่านมาทำตามแผนไหม',3],['เลิกเทรดไปสักพักใหญ่ เพราะเสียความมั่นใจ',1]],
+  'การแพ้ติดกันเป็นเรื่องปกติของทุกระบบ อันตรายจริงคืออารมณ์อยากเอาคืน ซึ่งมักทำให้แผลเล็กกลายเป็นแผลใหญ่'],
+ ['adapt','ตลาดเปลี่ยนจากขาขึ้นเป็นแกว่งออกข้าง วิธีที่เคยได้ผลเริ่มเสียบ่อย คุณ...',
+  [['ทำแบบเดิมต่อไปเต็มที่ เดี๋ยวก็กลับมาเอง',1],['ลองทุกวิธีที่เห็นในกลุ่มไปเรื่อยๆ',0],['ลดขนาดไม้และความถี่ จนกว่าตลาดจะกลับมาเข้าทางระบบ',3],['โทษว่าตลาดไม่ปกติ',0]],
+  'ระบบส่วนใหญ่ทำงานดีในสภาพตลาดบางแบบ การลดเกียร์ช่วยรักษาเงินทุนไว้รอสภาพที่เข้าทาง โดยไม่ต้องทิ้งระบบ'],
+ ['life','ช่วงตลาดเปิด คุณดูจอบ่อยแค่ไหน',
+  [['ตลอดเวลา แม้ตอนทำงานหรือกินข้าว',0],['บ่อยเป็นพิเศษตอนพอร์ตติดลบ',1],['ตามเวลาที่กำหนดไว้ และใช้การแจ้งเตือนแทนการเฝ้า',3],['แทบไม่ดู ปล่อยไปตามดวง',1]],
+  'การเฝ้าจอตลอดเวลาไม่ได้ทำให้ผลดีขึ้น แต่เพิ่มโอกาสตัดสินใจตามอารมณ์ ส่วนการไม่ดูเลยก็ทำให้คุมความเสี่ยงไม่ได้'],
+ ['disc','หลังปิดตลาดแต่ละวัน คุณทำอะไรกับการเทรดของวันนี้',
+  [['ดูผลรวมพอร์ตแล้วก็จบ',1],['จดบันทึกทุกไม้ ทั้งกำไรและขาดทุน ว่าทำตามแผนไหม',3],['ไม่ได้ดู อยากลืมๆ ไป',0],['จดไว้เฉพาะไม้ที่ขาดทุน',2]],
+  'บันทึกการเทรดคือกระจกที่ซื่อสัตย์ที่สุด ไม้ที่กำไรแต่ผิดแผนก็อันตรายพอๆ กับไม้ที่ขาดทุน'],
+ ['cut','หุ้นตัวหนึ่งติดลบ 25% แล้ว และคุณไม่ได้ตั้งจุดตัดขาดทุนไว้ คุณคิดว่า...',
+  [['ซื้อถัวเพิ่ม ต้นทุนจะได้ต่ำลง',0],['ไม่ขายก็ยังไม่ขาดทุน ถือรอไปก่อน',0],['ขายบางส่วนพอให้สบายใจ',1],['ถามตัวเองว่า ถ้าวันนี้ไม่มีหุ้นตัวนี้ จะซื้อที่ราคานี้ไหม ถ้าไม่ ก็ขาย',3]],
+  'ติดลบ 25% ต้องกำไร 33% เพื่อกลับมาเท่าทุน ส่วนการถัวขาลงอาจทำให้หุ้นตัวเดียวกินพอร์ตส่วนใหญ่ เหมือนที่ผู้เขียนเคยเจอมาเอง'],
+ ['wait','เพื่อนโพสต์ว่าได้กำไรหุ้นตัวหนึ่ง 40% ในสัปดาห์เดียว ขณะที่คุณยังไม่ได้เข้าเทรดเลย คุณ...',
+  [['รีบหาหุ้นตัวนั้นมาซื้อตาม',0],['หาหุ้นตัวอื่นที่น่าจะวิ่งแบบเดียวกันมาซื้อ',1],['รู้สึกแย่ แต่ยังไม่ทำอะไร',2],['ยินดีกับเขา แล้วกลับมาดูแผนของตัวเอง',3]],
+  'เราเห็นแต่ไม้ที่คนอื่นชนะ ไม่เห็นไม้ที่เขาแพ้ การซื้อเพราะกลัวตกรถคือการเข้าเกมของคนอื่น ด้วยความเสี่ยงของเราเอง'],
+ ['rr','ระบบ A ชนะ 70% แต่ได้ไม้ละ 1 ส่วน เสียไม้ละ 3 ส่วน · ระบบ B ชนะ 40% ได้ไม้ละ 3 ส่วน เสียไม้ละ 1 ส่วน คุณเลือก...',
+  [['ระบบ A เพราะชนะบ่อยกว่า',0],['ไม่ต่างกัน เลือกอันไหนก็ได้',0],['ไม่แน่ใจ ขอคำนวณก่อน',1],['ระบบ B เพราะผลรวมคาดหวังดีกว่า แม้แพ้บ่อยกว่า',3]],
+  'ทุก 10 ไม้ ระบบ A ได้ 7 เสีย 9 = ติดลบ 2 ส่วน ระบบ B ได้ 12 เสีย 6 = บวก 6 ส่วน ชนะบ่อยไม่ได้แปลว่ากำไร'],
+ ['risk','ถ้าคุณมั่นใจหุ้นตัวหนึ่งมากเป็นพิเศษ คุณจะ...',
+  [['ทุ่มเงินเกือบทั้งพอร์ต เพราะโอกาสแบบนี้หายาก',0],['เพิ่มขนาดไม้เป็น 2 เท่าของปกติ',1],['กู้เงินหรือใช้มาร์จินเพิ่ม',0],['ใช้ขนาดไม้ตามความเสี่ยงที่กำหนดเหมือนทุกไม้',3]],
+  'ความมั่นใจไม่ใช่ข้อมูล หุ้นที่มั่นใจที่สุดก็ผิดได้ การคุมขนาดไม้เท่าเดิมทำให้ความผิดพลาดครั้งเดียวไม่ทำลายพอร์ต'],
+ ['mind','คุณได้กำไรก้อนใหญ่ติดกันหลายไม้ คุณรู้สึกว่า...',
+  [['ตอนนี้อ่านตลาดออกแล้ว เพิ่มขนาดไม้ได้เลย',0],['มือกำลังขึ้น ต้องเทรดให้ถี่ขึ้น',0],['ถอนกำไรส่วนหนึ่งออกมาพัก',2],['ดีใจ แต่ระวังความมั่นใจเกินตัว ทำตามแผนเดิมต่อ',3]],
+  'ช่วงอันตรายมักมาหลังชนะติดกัน เพราะอีโก้ทำให้เพิ่มความเสี่ยงโดยไม่รู้ตัว แล้วคืนกำไรทั้งหมดในไม่กี่ไม้'],
+ ['adapt','หุ้นที่คุณเชื่อมั่นมาก มีข่าวร้ายจนราคาเปลี่ยนทิศ คุณ...',
+  [['หาเหตุผลมาสนับสนุนว่ามันยังดีอยู่',0],['รอให้คนในกลุ่มยืนยันก่อน',1],['ขายทุกตัวในพอร์ตทันทีด้วยความตกใจ',1],['ยอมรับว่าภาพเปลี่ยน แล้วทำตามแผนรับมือที่วางไว้',3]],
+  'คนเรามักเห็นแต่สิ่งที่อยากเห็น (Confirmation Bias) การมีแผนรับมือล่วงหน้าช่วยให้ตัดสินใจจากข้อมูล ไม่ใช่จากความเชื่อ'],
+ ['life','สัปดาห์ที่เทรดแย่ ชีวิตด้านอื่นของคุณเป็นอย่างไร',
+  [['นอนไม่หลับ หงุดหงิดใส่คนรอบตัว',0],['ยกเลิกนัดสำคัญเพื่อนั่งแก้พอร์ต',0],['เครียดบ้าง แต่ไม่กระทบงานหลัก',2],['ยังออกกำลังกาย นอนพอ และใช้เวลากับคนสำคัญเหมือนเดิม',3]],
+  'สมาธิและการตัดสินใจที่ดีมาจากร่างกายและใจที่พร้อม นักเทรดที่อยู่ได้นานคือคนที่ไม่ให้ผลการเทรดกำหนดทั้งชีวิต']
+];
+const MAX=Q.reduce((a,q)=>(a[q[0]]=(a[q[0]]||0)+3,a),{});
+const app=document.getElementById('app');
+let ans=[],cur=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const goTop=()=>scrollTo({top:app.offsetTop-8,behavior:'smooth'});
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function scoresFrom(a){const s={};SK.forEach(x=>s[x.k]=0);Q.forEach((q,i)=>{if(a[i]!=null)s[q[0]]+=q[2][a[i]][1]});const p={};SK.forEach(x=>p[x.k]=Math.round(s[x.k]/MAX[x.k]*100));return p}
+function encode(p){return SK.map(x=>Math.round(p[x.k]/100*6)).join('')}
+function decode(c){if(!/^[0-6]{8}$/.test(c))return null;const p={};SK.forEach((x,i)=>p[x.k]=Math.round(+c[i]/6*100));return p}
+function rank(p){const a=SK.slice().sort((x,y)=>p[y.k]-p[x.k]);return{best:a[0],weak:a[a.length-1]}}
+
+function intro(){
+  const last=store.get('zyo-style');const f=decode((location.hash.match(/r=([0-6]{8})/)||[])[1]||'');
+  let h='';
+  if(f){const r=rank(f);h+=`<div class="friend"><p class="type">เพื่อนของคุณได้ผลว่า</p><h2 class="rt" style="font-size:28px">${esc(r.best.type)}</h2><p class="muted" style="margin:6px 0 0">เด่นด้าน${esc(r.best.n)} · ควรฝึกเพิ่มด้าน${esc(r.weak.n)} · แล้วคุณล่ะ?</p></div>`}
+  h+=`<div class="card"><h2 style="font-size:22px">8 ทักษะที่นักเทรดพูดตรงกันว่าสำคัญ</h2>
+  <p class="muted" style="margin:6px 0 0">ตอบตามที่คุณ<b>ทำจริง</b> ไม่ใช่ตามที่คิดว่าควรทำ ผลจะบอกทักษะที่คุณเด่นที่สุด และทักษะที่ควรฝึกเพิ่ม พร้อมการ์ดสำหรับแชร์</p>
+  <ul class="skills">${SK.map(x=>`<li><b>${esc(x.n)}</b>${esc(x.s)}</li>`).join('')}</ul>
+  <button class="btn" id="go">เริ่มทำแบบทดสอบ</button>
+  ${last&&decode(last)?'<button class="btn ghost" id="last">ดูผลครั้งล่าสุดของฉัน</button>':''}</div>`;
+  app.innerHTML=h;
+  document.getElementById('go').onclick=()=>{ans=[];cur=0;ask();goTop()};
+  const l=document.getElementById('last');if(l)l.onclick=()=>{result(decode(last),null);goTop()};
+}
+function ask(){
+  const q=Q[cur],sk=SK.find(x=>x.k===q[0]);
+  app.innerHTML=`<div class="prog"><div class="bar"><i style="width:${cur/Q.length*100}%"></i></div><span>ข้อ ${cur+1} / ${Q.length}</span></div>
+  <div class="card"><span class="tag">สถานการณ์สมมติ</span><p class="q">${esc(q[1])}</p>
+  <div class="opts" role="group" aria-label="ตัวเลือก">${q[2].map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="${ans[cur]===i}">${esc(o[0])}</button>`).join('')}</div>
+  <div class="nav">${cur?'<button class="link" id="bk">← ข้อก่อนหน้า</button>':'<span></span>'}<button class="link" id="qt">ออก</button></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    ans[cur]=+b.dataset.i;app.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    setTimeout(()=>{if(cur<Q.length-1){cur++;ask()}else{const p=scoresFrom(ans);store.set('zyo-style',encode(p));result(p,ans);goTop()}},220);
+  });
+  const bk=document.getElementById('bk');if(bk)bk.onclick=()=>{cur--;ask()};
+  document.getElementById('qt').onclick=()=>{intro();goTop()};
+  const f=app.querySelector('.opt');if(f&&cur)f.focus({preventScroll:true});
+}
+function result(p,a){
+  const {best,weak}=rank(p);const all=SK.every(x=>p[x.k]===100);
+  const avg=Math.round(SK.reduce((s,x)=>s+p[x.k],0)/SK.length);
+  const sorted=SK.slice().sort((x,y)=>p[y.k]-p[x.k]);
+  let h=`<div class="card"><p class="type">สไตล์นักเทรดของคุณคือ</p><h2 class="rt">${esc(best.type)}</h2><p class="rd">${esc(best.d)}</p>
+  <div class="duo"><div class="up"><small>ทักษะที่เด่นที่สุด</small><b>${esc(best.n)}</b></div><div><small>ทักษะที่ควรฝึกเพิ่ม</small><b>${all?'รักษาระดับไว้':esc(weak.n)}</b></div></div>
+  <div class="rows">${sorted.map(x=>`<div class="r${x===best?' hi':''}"><span>${esc(x.n)}</span><div class="t"><i style="width:${Math.max(p[x.k],3)}%"></i></div><b>${p[x.k]}%</b></div>`).join('')}</div>
+  <p class="muted" style="margin:12px 0 0">ภาพรวม ${avg}% · คะแนนสะท้อนคำตอบในสถานการณ์สมมติเท่านั้น ไม่ใช่การวัดฝีมือการเทรดจริง</p>
+  <button class="btn" id="sh">แชร์การ์ดผลลัพธ์</button>
+  <button class="btn ghost" id="cp">คัดลอกลิงก์ผลลัพธ์</button>
+  <img class="shareimg" id="img" alt="การ์ดผลลัพธ์สำหรับแชร์" hidden></div>`;
+  const focus=all?best:weak;
+  h+=`<h3 class="sec">${all?'ฝึกต่อเพื่อรักษาจุดแข็ง':'ฝึกด้าน'+esc(weak.n)+' เริ่มจากตรงนี้'}</h3>
+  <div class="tip"><p>${esc(focus.tip)}</p></div>
+  <p class="muted" style="margin:12px 0 4px">อ่านต่อในหนังสือ (หัวข้อที่เกี่ยวข้อง)</p>
+  <ul class="read">${focus.read.map(r=>`<li>${esc(r[1])} <small>· ${esc(r[0])}</small></li>`).join('')}</ul>`;
+  if(focus.k==='risk')h+=`<a class="btn ghost" href="./">ลองฝึกคำนวณความเสี่ยง 0.5% ในแอป BigMove</a>`;
+  if(a){h+=`<details class="ex"><summary>ดูแนวคิดเบื้องหลังแต่ละข้อ</summary><ol>${Q.map((q,i)=>{const o=q[2];return`<li><b>${esc(q[1])}</b><span>คุณตอบ: ${esc(o[a[i]][0])}</span><br>${esc(q[3])}</li>`}).join('')}</ol></details>`}
+  h+=`<button class="btn plain" id="again">ทำแบบทดสอบใหม่</button>
+  <p class="mini">เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน ไม่ชี้นำการซื้อขายหลักทรัพย์ใด</p>`;
+  app.innerHTML=h;
+  const code=encode(p),link='https://'+URL_SITE+'#r='+code;
+  document.getElementById('again').onclick=()=>{ans=[];cur=0;history.replaceState(null,'',location.pathname);ask();goTop()};
+  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('คัดลอกลิงก์แล้ว')}catch(e){prompt('คัดลอกลิงก์นี้',link)}};
+  document.getElementById('sh').onclick=async()=>{
+    const c=await card(p,best,all?null:weak);
+    c.toBlob(async b=>{
+      const file=new File([b],'trader-style.png',{type:'image/png'});
+      const text='สไตล์นักเทรดของฉันคือ "'+best.type+'" แล้วคุณล่ะ? ทำแบบทดสอบฟรีที่ '+link;
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
+      const u=URL.createObjectURL(b),im=document.getElementById('img');im.src=u;im.hidden=false;
+      const d=document.createElement('a');d.href=u;d.download='trader-style.png';document.body.appendChild(d);d.click();d.remove();
+      toast('บันทึกรูปแล้ว กดค้างที่รูปเพื่อแชร์ได้');
+    },'image/png');
+  };
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+async function card(p,best,weak){
+  try{await Promise.all(['800 80px Kanit','600 40px Kanit','400 30px Sarabun'].map(f=>document.fonts.load(f,'นักเทรด')))}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle='#0b0b0b';g.fillRect(0,0,W,H);
+  // red education strip
+  g.fillStyle='#e0201b';g.fillRect(0,0,W,64);
+  g.fillStyle='#fff';g.font='600 30px Kanit, sans-serif';g.textBaseline='middle';g.fillText('เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน',64,33);
+  g.textBaseline='alphabetic';
+  g.fillStyle='#a3a3a3';g.font='400 36px Sarabun, sans-serif';g.fillText('สไตล์นักเทรดของฉันคือ',64,160);
+  g.fillStyle='#a6e22e';let fs=84;g.font=`800 ${fs}px Kanit, sans-serif`;
+  let lines=wrap(g,best.type,W-128);while(lines.length>2&&fs>56){fs-=6;g.font=`800 ${fs}px Kanit, sans-serif`;lines=wrap(g,best.type,W-128)}
+  let y=160+fs*1.15;lines.slice(0,2).forEach(l=>{g.fillText(l,64,y);y+=fs*1.12});
+  y+=14;
+  // duo boxes
+  const bw=(W-128-24)/2;
+  box(g,64,y,bw,150,'#1b2410','#a6e22e','เด่นที่สุด',best.n,'#a6e22e');
+  box(g,64+bw+24,y,bw,150,'#161616','#2a2a2a','ควรฝึกเพิ่ม',weak?weak.n:'รักษาระดับไว้','#f2f2f2');
+  y+=150+56;
+  const sorted=SK.slice().sort((x,z)=>p[z.k]-p[x.k]);
+  sorted.forEach(x=>{
+    g.font='400 32px Sarabun, sans-serif';g.fillStyle=x===best?'#a6e22e':'#e6e6e6';g.fillText(x.n,64,y+12);
+    const bx=380,bwid=W-64-bx-110;g.fillStyle='#2a2a2a';rr(g,bx,y-8,bwid,26,13);g.fill();
+    g.fillStyle=x===best?'#a6e22e':'#5d7f1d';rr(g,bx,y-8,Math.max(bwid*p[x.k]/100,26),26,13);g.fill();
+    g.font='600 32px Kanit, sans-serif';g.fillStyle='#f2f2f2';g.textAlign='right';g.fillText(p[x.k]+'%',W-64,y+14);g.textAlign='left';
+    y+=64;
+  });
+  g.fillStyle='#2a2a2a';g.fillRect(64,H-170,W-128,2);
+  g.fillStyle='#a6e22e';g.font='600 38px Kanit, sans-serif';g.fillText('แล้วคุณล่ะ? ทำฟรี 16 ข้อ',64,H-108);
+  g.fillStyle='#bdbdbd';g.font='400 30px Sarabun, sans-serif';g.fillText(URL_SITE,64,H-62);
+  g.textAlign='right';g.fillStyle='#f2f2f2';g.font='600 30px Kanit, sans-serif';g.fillText('Zyo Books',W-64,H-62);g.textAlign='left';
+  return c;
+}
+function box(g,x,y,w,h,bg,bd,lab,val,col){g.fillStyle=bg;rr(g,x,y,w,h,22);g.fill();g.strokeStyle=bd;g.lineWidth=3;g.stroke();
+  g.fillStyle='#a3a3a3';g.font='400 28px Sarabun, sans-serif';g.fillText(lab,x+26,y+50);
+  let f=46;g.font=`600 ${f}px Kanit, sans-serif`;while(g.measureText(val).width>w-52&&f>28){f-=2;g.font=`600 ${f}px Kanit, sans-serif`}
+  g.fillStyle=col;g.fillText(val,x+26,y+112)}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrap(g,t,max){const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(t)].map(s=>s.segment):t.split(/(\s)/);
+  const out=[];let line='';seg.forEach(s=>{const tr=line+s;if(g.measureText(tr).width>max&&line){out.push(line.trim());line=s.trimStart()}else line=tr});if(line.trim())out.push(line.trim());return out}
+
+const gate=document.getElementById('gate');
+if(store.get('zyo-style-accept')!=='1')gate.classList.add('on');
+document.getElementById('acc').onclick=()=>{store.set('zyo-style-accept','1');gate.classList.remove('on')};
+intro();
+</script>
+</body>
+</html>
