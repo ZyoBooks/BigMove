@@ -1,7 +1,8 @@
 """ดึงราคาปิดรายสัปดาห์ของหุ้นไทยและดัชนี SET จาก Yahoo Finance แล้วเขียน data.json ให้แอปอ่าน
 
 ใช้งาน:  pip install yfinance pandas
-         python scripts/build_data.py            # เขียน data.json ที่โฟลเดอร์หลัก
+         python scripts/build_data.py            # หุ้นไทย  → data.json
+         python scripts/build_data.py --market us  # หุ้นอเมริกา → data_us.json
 แอปจะคำนวณ Stage, New High, RS ต่อเองจากไฟล์นี้
 """
 import csv, json, sys, time
@@ -10,8 +11,15 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-# ลองดัชนีตามลำดับนี้ ถ้าไม่มีสักตัว จะใช้ค่าเฉลี่ยของหุ้นทุกตัวในแอปแทน
-INDEX_CANDIDATES = [("^SET.BK", "SET"), ("^SET", "SET"), ("^SET50.BK", "SET50"), ("TDEX.BK", "SET50 (TDEX)")]
+# ตั้งค่าแต่ละตลาด · ดัชนีลองตามลำดับ ถ้าไม่มีสักตัว จะใช้ค่าเฉลี่ยของหุ้นทุกตัวในแอปแทน
+MARKETS = {
+    "th": {"tickers": "tickers.csv", "suffix": ".BK", "out": "data.json",
+           "index": [("^SET.BK", "SET"), ("^SET", "SET"), ("^SET50.BK", "SET50"), ("TDEX.BK", "SET50 (TDEX)")]},
+    "us": {"tickers": "tickers_us.csv", "suffix": "", "out": "data_us.json",
+           "index": [("^GSPC", "S&P 500"), ("SPY", "S&P 500 (SPY)")]},
+}
+MKT = MARKETS[sys.argv[sys.argv.index("--market") + 1] if "--market" in sys.argv else "th"]
+INDEX_CANDIDATES = MKT["index"]
 WEEKS = 104          # ย้อนหลังราว 2 ปี (ต้องมีอย่างน้อย 60 สัปดาห์ แอปจึงคำนวณได้)
 MIN_WEEKS = 60
 
@@ -44,11 +52,11 @@ def weekly(df):
 
 
 def main():
-    tickers = load_tickers(ROOT / "scripts" / "tickers.csv")
+    tickers = load_tickers(ROOT / "scripts" / MKT["tickers"])
 
     closes, vols, sectors, skipped, last_day = {}, {}, {}, [], None
     for code, sector in tickers:
-        df = fetch(code + ".BK")
+        df = fetch(code.replace(".", "-") + MKT["suffix"])
         if df is None:
             skipped.append(code)
             continue
@@ -112,8 +120,8 @@ def main():
         "index": {"name": idx_name, "p": [round(float(x), 2) for x in idx]},
         "stocks": stocks,
     }
-    (ROOT / "data.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"เขียน data.json: {len(stocks)} ตัว ณ {out['asof']} ดัชนี {idx_name}; ข้าม {len(skipped)} ตัว: {' '.join(skipped)}")
+    (ROOT / MKT["out"]).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"เขียน {MKT['out']}: {len(stocks)} ตัว ณ {out['asof']} ดัชนี {idx_name}; ข้าม {len(skipped)} ตัว: {' '.join(skipped)}")
 
 
 if __name__ == "__main__":
