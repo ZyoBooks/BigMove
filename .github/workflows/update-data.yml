@@ -15,10 +15,13 @@ jobs:
           python-version: "3.12"
       - run: pip install yfinance pandas
       - run: python scripts/build_data.py
-      - name: Commit data.json
+      - run: python scripts/build_data.py --market us
+        continue-on-error: true   # ถ้าหุ้นอเมริกาดึงไม่ได้ หุ้นไทยยังอัปเดตตามปกติ
+      - name: Commit data.json และ data_us.json
         run: |
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
           git add data.json
+          git add data_us.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "อัปเดตข้อมูลหุ้น $(date +%F)"
           git push
