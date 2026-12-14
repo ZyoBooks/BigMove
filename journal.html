@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สมุดบันทึกการเทรด · ฟรี วิเคราะห์ให้ทันที</title>
+<meta name="description" content="สมุดบันทึกการเทรดฟรีเพื่อการศึกษา จดทุกไม้แล้วดูสรุป Win Rate, Expectancy, ไม้ที่ขาดทุนเกิน 1R และอารมณ์ไหนทำให้พลาดบ่อย ข้อมูลเก็บในเครื่องของคุณเท่านั้น">
+<meta property="og:title" content="สมุดบันทึกการเทรด · Zyo Books">
+<meta property="og:description" content="จดทุกไม้ แล้วดูว่าอะไรทำให้คุณพลาดซ้ำ ฟรี ไม่ต้องสมัคร ข้อมูลอยู่ในเครื่องคุณ">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ครูที่ใจเย็น ชัดเจน ไม่ชี้นำ — สมุดบันทึกเพื่อรู้จักตัวเอง ไม่ใช่ห้องค้า
+   COLOUR and TYPE: ดำ #0b0b0b, เขียว #a6e22e, ขาว; แดง #e0201b เฉพาะคำเตือน; Kanit + Sarabun
+   LAYOUT: คอลัมน์เดียวแบบแอปมือถือ กว้างสุด 720px คำเตือนบนสุด */
+:root{color-scheme:dark;--bg:#0b0b0b;--card:#161616;--ink:#f2f2f2;--mut:#a3a3a3;--line:#2a2a2a;--lime:#a6e22e;--red:#e0201b;--neg:#ff8a86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Kanit,Sarabun,sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.warn{background:var(--red);color:#fff;padding:14px 0 12px;border-bottom:4px solid #8f0f0b}
+.warn h2{font-size:clamp(19px,5vw,26px);font-weight:800;margin-bottom:4px}
+.warn p{margin:0;font-size:14.5px;line-height:1.5}
+.hero{padding:22px 0 6px}
+.hero h1{font-size:clamp(34px,9.5vw,50px);font-weight:800;color:var(--lime);letter-spacing:-.5px}
+.hero .sub{color:#bdbdbd;margin:8px 0 0;font-size:15.5px}
+.free{display:inline-block;margin:12px 0 0;padding:5px 12px;border-radius:10px;border:1px solid var(--lime);color:var(--lime);font-size:14px}
+main{padding:10px 0 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-top:14px}
+.card h2{font-size:22px;margin-bottom:4px}
+.muted{color:var(--mut);font-size:14.5px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--lime);color:#0b0b0b;font-family:Kanit,sans-serif;font-weight:600;font-size:18px;margin-top:14px;text-align:center;padding:12px 14px;line-height:1.3}
+.btn.ghost{background:none;color:var(--lime);border:2px solid var(--lime)}
+.btn.plain{background:none;color:var(--mut);border:1px solid var(--line);font-size:16px;min-height:46px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:12px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mut)}
+input,select,textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid #3a3a3a;background:#0f0f0f;font-size:17px}
+textarea{min-height:64px;resize:vertical;font-size:16px}
+.seg{display:flex;gap:8px;margin-top:4px}
+.seg button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:#101010;font-size:15.5px}
+.seg button[aria-pressed=true]{border-color:var(--lime);background:#1b2410;color:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{min-height:42px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:#101010;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--lime);background:#1b2410;color:var(--lime)}
+.calc{margin-top:12px;padding:12px;border-radius:12px;background:#101010;border:1px dashed #3a3a3a;font-size:15px}
+.calc b{font-family:Kanit,sans-serif;font-weight:600;color:var(--lime)}
+.calc .bad{color:var(--neg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:#101010;border:1px solid var(--line);border-radius:12px;padding:10px}
+.stats small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.stats b{display:block;font-family:Kanit,sans-serif;font-weight:600;font-size:21px;margin-top:2px}
+.pos{color:var(--lime)}.neg{color:var(--neg)}
+.tip{border-left:4px solid var(--lime);padding:2px 0 2px 12px;margin:14px 0}
+.tip.warnline{border-color:var(--neg)}
+.tip p{margin:0 0 4px}
+.tip small{display:block;color:var(--mut);font-size:13.5px}
+.tip small b{color:#d8d8d8;font-weight:600}
+.bars{display:grid;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:14.5px}
+.bar .t{height:12px;border-radius:99px;background:var(--line);position:relative;overflow:hidden}
+.bar .t i{position:absolute;top:0;bottom:0;border-radius:99px}
+.bar .t:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#555}
+.bar b{font-family:Kanit,sans-serif;font-weight:600;text-align:right}
+.list{display:grid;gap:8px;margin-top:12px}
+.tr{background:#101010;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tr .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tr .nm{font-family:Kanit,sans-serif;font-weight:600;font-size:17px}
+.tr .r{font-family:Kanit,sans-serif;font-weight:600;font-size:18px}
+.tr .meta{color:var(--mut);font-size:13.5px;margin-top:2px}
+.tr .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tr .acts button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font-size:14px}
+.tr .acts .close{border-color:var(--lime);color:var(--lime)}
+.tr .closebox{display:flex;gap:8px;margin-top:8px}
+.tr .closebox input{margin:0}
+.tr .closebox button{flex:none;min-height:48px;padding:0 14px;border-radius:12px;border:0;background:var(--lime);color:#0b0b0b;font-family:Kanit,sans-serif;font-weight:600}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin-left:6px;vertical-align:2px}
+.tag.open{border-color:var(--lime);color:var(--lime)}
+.tag.over{border-color:var(--neg);color:var(--neg)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row2 .btn{flex:1 1 140px;margin-top:0;font-size:15.5px;min-height:46px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--lime);color:#0b0b0b;padding:10px 16px;border-radius:12px;font-family:Kanit,sans-serif;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:22px 0 40px}
+.buy{display:block;min-height:52px;padding:12px 16px;border-radius:12px;background:var(--lime);color:#0b0b0b;text-decoration:none;font-family:Kanit,sans-serif;font-weight:600;font-size:18px;line-height:1.3;margin-top:10px}
+.buy small{display:block;font-family:Sarabun,sans-serif;font-weight:400;font-size:13.5px;color:#26330a}
+.back{display:block;margin-top:10px;color:var(--lime);font-size:15px}
+.sheet{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.7);display:none;align-items:center;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;margin:16px;max-width:520px;padding:20px 18px 22px;max-height:92vh;overflow-y:auto}
+.panel h2{color:var(--red);font-size:24px;margin-bottom:8px}
+.panel p{margin:0 0 10px}
+.accept{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:Kanit,sans-serif;font-size:17px}
+.sample{border:2px dashed var(--lime);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14.5px}
+[hidden]{display:none!important}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<section class="warn" role="alert">
+  <div class="wrap">
+    <h2>⚠ เพื่อการศึกษาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</h2>
+    <p>สมุดบันทึกนี้ช่วยให้คุณทบทวนพฤติกรรมการเทรดของตัวเอง ไม่ได้แนะนำให้ซื้อ ขาย หรือถือหลักทรัพย์ใด และไม่ได้คาดการณ์ราคา ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. การลงทุนมีความเสี่ยง</p>
+  </div>
+</section>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>สมุดบันทึกการเทรด</h1>
+    <p class="sub">จดทุกไม้ แล้วดูว่าอะไรทำให้คุณพลาดซ้ำ</p>
+    <p class="free">ฟรี ไม่ต้องสมัครสมาชิก ข้อมูลเก็บในเครื่องของคุณเท่านั้น</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="setCard">
+    <h2>1. ตั้งค่าพอร์ต</h2>
+    <p class="muted">ใช้คำนวณว่าแต่ละไม้เสี่ยงกี่เปอร์เซ็นต์ของพอร์ต</p>
+    <div class="grid">
+      <label>เงินในพอร์ต (บาท)<input id="sPort" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 100000"></label>
+      <label>ความเสี่ยงต่อไม้ (%)<input id="sRisk" type="number" inputmode="decimal" min="0.1" max="0.5" step="0.1" value="0.5"></label>
+    </div>
+    <p class="muted" style="margin:8px 0 0">สมุดนี้ตั้งเพดานความเสี่ยงไว้ที่ 0.5% ต่อไม้ ตามหลักในหนังสือ "รอด ก่อน รวย"</p>
+  </section>
+
+  <section class="card">
+    <h2>2. จดไม้ใหม่</h2>
+    <p class="muted">จดตอนเข้าได้เลย ราคาออกค่อยใส่ทีหลังตอนปิดไม้ (บันทึกเฉพาะฝั่งซื้อ)</p>
+    <div class="grid">
+      <label>วันที่<input id="fDate" type="date"></label>
+      <label>ชื่อหุ้น<input id="fName" type="text" maxlength="20" placeholder="ชื่อย่อ" autocomplete="off"></label>
+      <label>ราคาเข้า<input id="fEntry" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>จุดตัดขาดทุน<input id="fStop" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label>จำนวนหุ้น<input id="fQty" type="number" inputmode="numeric" min="1" step="1"></label>
+      <label>ราคาออก (ถ้าปิดแล้ว)<input id="fExit" type="number" inputmode="decimal" min="0" step="any" placeholder="เว้นว่างได้"></label>
+    </div>
+    <div class="calc" id="calc" aria-live="polite">ใส่ราคาเข้า จุดตัดขาดทุน และเงินในพอร์ต เพื่อดูจำนวนหุ้นที่ซื้อได้ตามกฎ</div>
+    <div style="margin-top:14px">
+      <label id="lblEmo">อารมณ์ตอนเข้าเทรด</label>
+      <div class="chips" id="fEmo" role="group" aria-labelledby="lblEmo"></div>
+    </div>
+    <div style="margin-top:14px">
+      <label id="lblPlan">ไม้นี้ทำตามแผนไหม</label>
+      <div class="seg" id="fPlan" role="group" aria-labelledby="lblPlan">
+        <button type="button" data-v="1" aria-pressed="true">ทำตามแผน</button>
+        <button type="button" data-v="0" aria-pressed="false">ไม่ได้ทำตามแผน</button>
+      </div>
+    </div>
+    <label style="margin-top:14px">บันทึกสั้นๆ (เหตุผลที่เข้า หรือสิ่งที่เรียนรู้)<textarea id="fNote" maxlength="300"></textarea></label>
+    <button class="btn" id="add">บันทึกไม้นี้</button>
+  </section>
+
+  <section class="card" id="sumCard">
+    <h2>3. สรุปการเทรดของคุณ</h2>
+    <div id="sum"></div>
+  </section>
+
+  <section class="card">
+    <h2>รายการทั้งหมด</h2>
+    <div class="list" id="list"></div>
+    <div class="row2">
+      <button class="btn ghost" id="exp">สำรองข้อมูล</button>
+      <button class="btn ghost" id="imp">นำเข้าข้อมูลสำรอง</button>
+    </div>
+    <input type="file" id="impFile" accept="application/json,.json" hidden>
+    <p class="muted" style="margin:10px 0 0">ข้อมูลอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าล้างประวัติเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย กด "สำรองข้อมูล" เก็บไฟล์ไว้เป็นระยะ</p>
+    <button class="btn plain" id="wipe">ลบข้อมูลทั้งหมด</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="muted">ไม้ที่ขาดทุนตามแผนไม่ใช่ความผิดพลาด ไม้ที่กำไรแต่ผิดแผนต่างหากที่อันตราย · <b>รอด ก่อน รวย</b></p>
+    <a class="back" href="./">← ไปแอป BigMove (ฝึกคำนวณความเสี่ยง ห้องสมุด และอื่นๆ)</a>
+    <a class="back" href="./style.html">← ทำแบบทดสอบ "สไตล์นักเทรดของคุณ"</a>
+    <a class="buy" href="https://m.me/ZyoBooks" target="_blank" rel="noopener">อ่านต่อในหนังสือของเซียว จับอิดนึ้ง →<small>สั่งหนังสือ: ทักแชทเพจ Zyo Books ทาง Messenger · eBook ที่ mebmarket.com</small></a>
+  </div>
+</footer>
+
+<div class="sheet" id="gate" role="dialog" aria-modal="true" aria-label="ข้อตกลงก่อนใช้งาน"><div class="panel">
+  <h2>ก่อนเริ่มใช้สมุดบันทึก</h2>
+  <p>สมุดบันทึกนี้เป็น<b>เครื่องมือประกอบการศึกษา</b> ช่วยสรุปพฤติกรรมการเทรดจากข้อมูลที่คุณกรอกเอง ผลสรุปเป็นการคำนวณทางสถิติจากอดีต <b>ไม่ได้คาดการณ์ผลในอนาคต และไม่ใช่คำแนะนำให้ซื้อ ขาย หรือถือหลักทรัพย์ใด</b></p>
+  <p>ข้อมูลทั้งหมดเก็บในเครื่องของคุณ ไม่มีการส่งไปที่ใด ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่ได้รับอนุญาตจาก ก.ล.ต. และไม่รับผิดชอบต่อผลการลงทุนของผู้ใช้</p>
+  <button class="accept" id="acc">ฉันเข้าใจและยอมรับ</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const KEY='zyo-journal',SKEY='zyo-journal-set',AKEY='zyo-journal-accept';
+const MAXRISK=0.5;
+const EMO=['สงบ','มั่นใจ','ตื่นเต้น','กลัวตกรถ','อยากเอาคืน','เครียด'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=2)=>Number(n).toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fR=r=>(r>0?'+':r<0?'−':'')+fmt(Math.abs(r))+'R';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+let trades=[];try{trades=JSON.parse(store.get(KEY)||'[]');if(!Array.isArray(trades))trades=[]}catch(e){trades=[]}
+let sets={port:'',risk:MAXRISK};try{sets=Object.assign(sets,JSON.parse(store.get(SKEY)||'{}'))}catch(e){}
+let isSample=trades.length>0&&trades.every(t=>t.sample);
+function save(){if(!store.set(KEY,JSON.stringify(trades)))toast('บันทึกไม่ได้ เบราว์เซอร์นี้ปิดการเก็บข้อมูลไว้')}
+
+/* settings */
+$('sPort').value=sets.port;$('sRisk').value=sets.risk;
+function readSets(){let r=parseFloat($('sRisk').value);if(!(r>0))r=MAXRISK;if(r>MAXRISK){r=MAXRISK;$('sRisk').value=MAXRISK;toast('เพดานความเสี่ยงในสมุดนี้คือ 0.5% ต่อไม้')}
+  sets={port:$('sPort').value,risk:r};store.set(SKEY,JSON.stringify(sets));calc();render()}
+$('sPort').addEventListener('change',readSets);$('sRisk').addEventListener('change',readSets);
+
+/* form */
+$('fDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let emo='สงบ',plan=1;
+$('fEmo').innerHTML=EMO.map(e=>`<button type="button" aria-pressed="${e===emo}" data-v="${e}">${e}</button>`).join('');
+$('fEmo').onclick=e=>{const b=e.target.closest('button');if(!b)return;emo=b.dataset.v;[...$('fEmo').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('fPlan').onclick=e=>{const b=e.target.closest('button');if(!b)return;plan=+b.dataset.v;[...$('fPlan').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+['fEntry','fStop','fQty'].forEach(id=>$(id).addEventListener('input',calc));
+
+function calc(){
+  const en=parseFloat($('fEntry').value),st=parseFloat($('fStop').value),q=parseFloat($('fQty').value),port=parseFloat(sets.port);
+  const el=$('calc');
+  if(!(en>0&&st>0)){el.innerHTML='ใส่ราคาเข้า จุดตัดขาดทุน และเงินในพอร์ต เพื่อดูจำนวนหุ้นที่ซื้อได้ตามกฎ';return}
+  if(st>=en){el.innerHTML='<span class="bad">จุดตัดขาดทุนต้องต่ำกว่าราคาเข้า</span>';return}
+  const per=en-st;let h=`ความเสี่ยงต่อหุ้น <b>${fmt(per)}</b> บาท`;
+  if(port>0){const oneR=port*sets.risk/100,max=Math.floor(oneR/per/100)*100;
+    h+=` · เสี่ยงได้ ${fmt(sets.risk,1)}% = <b>${fmt(oneR,0)}</b> บาท<br>ตามกฎซื้อได้ไม่เกิน <b>${max.toLocaleString('th-TH')}</b> หุ้น (ปัดลงเป็นหลักร้อย)`;
+    if(q>0){const rp=per*q/port*100;h+=`<br>จำนวนที่คุณใส่ เสี่ยง <b class="${rp>MAXRISK+1e-9?'bad':''}">${fmt(rp)}%</b> ของพอร์ต`+(rp>MAXRISK+1e-9?' <span class="bad">เกินกฎ 0.5%</span>':'')}}
+  else h+=' · ใส่เงินในพอร์ตด้านบนเพื่อดูจำนวนหุ้นตามกฎ';
+  el.innerHTML=h;
+}
+
+$('add').onclick=()=>{
+  const t={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:$('fDate').value,name:$('fName').value.trim().slice(0,20),
+    entry:parseFloat($('fEntry').value),stop:parseFloat($('fStop').value),qty:parseFloat($('fQty').value),exit:parseFloat($('fExit').value),
+    emo,plan,note:$('fNote').value.trim().slice(0,300),port:parseFloat(sets.port)||null};
+  if(!t.name)return toast('ใส่ชื่อหุ้นก่อน');
+  if(!(t.entry>0&&t.stop>0&&t.qty>0))return toast('ใส่ราคาเข้า จุดตัดขาดทุน และจำนวนหุ้นให้ครบ');
+  if(t.stop>=t.entry)return toast('จุดตัดขาดทุนต้องต่ำกว่าราคาเข้า');
+  if(!(t.exit>0))t.exit=null;
+  if(isSample){trades=[];isSample=false}
+  trades.push(t);save();
+  ['fName','fEntry','fStop','fQty','fExit','fNote'].forEach(id=>$(id).value='');calc();render();
+  toast(t.exit?'บันทึกแล้ว':'บันทึกแล้ว ใส่ราคาออกตอนปิดไม้ในรายการด้านล่าง');
+};
+
+/* math */
+function riskB(t){return(t.entry-t.stop)*t.qty}
+function rOf(t){return t.exit==null?null:(t.exit-t.entry)*t.qty/riskB(t)}
+function riskPct(t){return t.port>0?riskB(t)/t.port*100:null}
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+
+function stats(){
+  const closed=trades.filter(t=>t.exit!=null).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.id.localeCompare(b.id));
+  const rs=closed.map(rOf),wins=rs.filter(r=>r>0),loss=rs.filter(r=>r<=0);
+  let streak=0,maxS=0;rs.forEach(r=>{streak=r<=0?streak+1:0;maxS=Math.max(maxS,streak)});
+  const big=closed.filter(t=>rOf(t)<-1.1),over=trades.filter(t=>riskPct(t)>MAXRISK+0.05);
+  const pY=closed.filter(t=>t.plan==1).map(rOf),pN=closed.filter(t=>t.plan==0).map(rOf);
+  const byEmo=EMO.map(e=>{const a=closed.filter(t=>t.emo===e).map(rOf);return{e,n:a.length,avg:avg(a)}}).filter(x=>x.n>0);
+  return{closed,n:closed.length,open:trades.length-closed.length,wr:closed.length?wins.length/closed.length*100:0,exp:avg(rs),total:rs.reduce((s,x)=>s+x,0),
+    aw:avg(wins),al:avg(loss),maxS,big,bigSum:big.reduce((s,t)=>s+rOf(t)+1,0),over,pY,pN,byEmo};
+}
+
+function insights(s){
+  const out=[];const B=(book,ch)=>`<small>อ่านต่อ: <b>${book}</b> · ${ch}</small>`;
+  if(s.n<20)out.push({w:0,t:`ตอนนี้มี ${s.n} ไม้ที่ปิดแล้ว สรุปจะเริ่มเชื่อถือได้เมื่อมีอย่างน้อย 20 ไม้ จดต่อไปเรื่อยๆ`,r:B('วินัยนักเทรด','บันทึกการเทรดช่วยรักษาวินัย')});
+  if(s.big.length)out.push({w:1,t:`มี ${s.big.length} ไม้ที่ขาดทุนเกิน 1R ส่วนที่เกินมารวม ${fR(s.bigSum)} คือเงินที่เสียเพราะไม่ได้ตัดตามแผน แก้ข้อนี้ข้อเดียว ผลรวมจะดีขึ้นทันที`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Stop Loss เครื่องมือบริหารความเสี่ยงของนักปั้นพอร์ต')});
+  if(s.over.length)out.push({w:1,t:`มี ${s.over.length} ไม้ที่เสี่ยงเกิน 0.5% ของพอร์ต ขนาดไม้ควรมาจากจุดตัดขาดทุน ไม่ใช่จากความมั่นใจ`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Position Size ที่ช่วยลดความเสี่ยง')});
+  if(s.pY.length>=3&&s.pN.length>=2){const d=avg(s.pY)-avg(s.pN);
+    if(d>0)out.push({w:0,t:`ไม้ที่ทำตามแผนได้เฉลี่ย ${fR(avg(s.pY))} ส่วนไม้ที่ไม่ได้ทำตามแผนได้ ${fR(avg(s.pN))} ตัวเลขของคุณเองบอกว่าแผนช่วยคุณ`,r:B('วินัยนักเทรด','แผนการเทรด กับ วินัย')});
+    else out.push({w:1,t:`ไม้ที่ไม่ทำตามแผนกลับได้ผลไม่แย่กว่า (${fR(avg(s.pN))} เทียบกับ ${fR(avg(s.pY))}) ระวัง ผลดีจากการผิดแผนสอนนิสัยผิดๆ หรือแผนอาจต้องปรับ`,r:B('จิตวิทยาการเทรด','กฎกติกาการเทรด ที่ประสบความสำเร็จ')});}
+  const em=s.byEmo.filter(x=>x.n>=2).sort((a,b)=>a.avg-b.avg);
+  if(em.length>=2&&em[0].avg<em[em.length-1].avg){const lo=em[0],hi=em[em.length-1];
+    out.push({w:lo.avg<0?1:0,t:`ไม้ที่เข้าตอน "${lo.e}" ได้ผลเฉลี่ย ${fR(lo.avg)} (${lo.n} ไม้) ส่วนตอน "${hi.e}" ได้ ${fR(hi.avg)} (${hi.n} ไม้) ครั้งหน้าที่รู้สึก "${lo.e}" ลองรอก่อนกดซื้อ`,r:B('จิตวิทยาการเทรด','อคติทางการเทรด ที่พบบ่อย')});}
+  if(s.maxS>=5)out.push({w:1,t:`เคยแพ้ติดกัน ${s.maxS} ไม้ เป็นเรื่องปกติของทุกระบบ สิ่งสำคัญคือขนาดไม้ช่วงนั้น ลองลดขนาดลงครึ่งหนึ่งเมื่อแพ้ติดกัน`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','วิธีแก้เกม Losing Streak')});
+  if(s.n>=10){
+    if(s.wr>=60&&s.exp<0)out.push({w:1,t:`ชนะบ่อย (${fmt(s.wr,0)}%) แต่ผลเฉลี่ยติดลบ แปลว่าไม้ที่แพ้ใหญ่กว่าไม้ที่ชนะ`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','ปัญหาของระบบที่มี Win Rate สูง ๆ')});
+    else if(s.wr<45&&s.exp>0)out.push({w:0,t:`ชนะไม่ถึงครึ่ง (${fmt(s.wr,0)}%) แต่ผลเฉลี่ยยังเป็นบวก เพราะไม้ที่ชนะใหญ่กว่าไม้ที่แพ้ นี่คือหน้าตาของระบบที่ใช้ได้`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Win Rate 40% ก็ปั้นพอร์ตให้รวยปีละเด้งได้')});
+    if(s.aw>0&&s.aw<1.5)out.push({w:1,t:`ไม้ที่ชนะได้เฉลี่ยแค่ ${fR(s.aw)} อาจขายกำไรเร็วเกินไป ลองปล่อยให้ไม้ที่ถูกวิ่งนานขึ้น`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','วิธีปรับ Risk : Reward ให้ได้กำไรมากขึ้น')});
+    out.push({w:s.exp<0?1:0,t:s.exp>0?`Expectancy ของคุณเป็นบวก (${fR(s.exp)} ต่อไม้) เป้าหมายตอนนี้คือทำซ้ำแบบเดิมให้สม่ำเสมอ`:`Expectancy ของคุณยังติดลบ (${fR(s.exp)} ต่อไม้) เริ่มแก้จากไม้ที่ขาดทุนเกิน 1R ก่อน แล้วค่อยดูจุดเข้า`,r:B('ศาสตร์และศิลปะของการปั้นพอร์ตฯ','Positive Expectancy')});
+  }
+  return out;
+}
+
+function render(){
+  const s=stats();
+  let h='';
+  if(!trades.length){h=`<p class="muted" style="margin:8px 0 0">ยังไม่มีข้อมูล จดไม้แรกด้านบน หรือลองดูก่อนว่าสรุปหน้าตาเป็นอย่างไร</p><button class="btn ghost" id="demo">ลองด้วยข้อมูลตัวอย่าง</button>`}
+  else{
+    if(isSample)h+=`<div class="sample">กำลังดู<b>ข้อมูลตัวอย่าง</b> (ตัวเลขสมมติทั้งหมด) เมื่อคุณจดไม้แรก ข้อมูลตัวอย่างจะถูกลบออกเอง</div>`;
+    const c=(v,t)=>`<b class="${v>0?'pos':v<0?'neg':''}">${t}</b>`;
+    h+=`<div class="stats">
+      <div><small>ปิดแล้ว / ยังถือ</small><b>${s.n} / ${s.open}</b></div>
+      <div><small>Win Rate</small><b>${s.n?fmt(s.wr,0)+'%':'–'}</b></div>
+      <div><small>ผลรวม</small>${s.n?c(s.total,fR(s.total)):'<b>–</b>'}</div>
+      <div><small>Expectancy (เฉลี่ยต่อไม้)</small>${s.n?c(s.exp,fR(s.exp)):'<b>–</b>'}</div>
+      <div><small>ชนะเฉลี่ย / แพ้เฉลี่ย</small><b>${s.n?`<span class="pos">${fR(s.aw)}</span> / <span class="neg">${fR(s.al)}</span>`:'–'}</b></div>
+      <div><small>แพ้ติดกันมากสุด</small><b>${s.maxS} ไม้</b></div></div>`;
+    if(s.byEmo.length){const mx=Math.max(1,...s.byEmo.map(x=>Math.abs(x.avg)));
+      h+=`<h3 style="font-size:18px;margin:18px 0 0">อารมณ์ตอนเข้า กับ ผลเฉลี่ย</h3><div class="bars">`+s.byEmo.map(x=>{const w=Math.abs(x.avg)/mx*50;
+        return`<div class="bar"><span>${x.e} <small class="muted">(${x.n})</small></span><span class="t"><i style="${x.avg>=0?`left:50%;width:${w}%;background:var(--lime)`:`right:50%;width:${w}%;background:var(--neg)`}"></i></span><b class="${x.avg>=0?'pos':'neg'}">${fR(x.avg)}</b></div>`}).join('')+`</div>`;}
+    const ins=s.n?insights(s):[{w:0,t:'ยังไม่มีไม้ที่ปิด ใส่ราคาออกในรายการด้านล่างเมื่อปิดไม้ แล้วสรุปจะขึ้นที่นี่',r:''}];
+    h+=`<h3 style="font-size:18px;margin:20px 0 0">สิ่งที่ตัวเลขของคุณบอก</h3>`+ins.map(x=>`<div class="tip ${x.w?'warnline':''}"><p>${x.t}</p>${x.r}</div>`).join('');
+    h+=`<button class="btn ghost" id="copyAI">คัดลอกสรุปไปถาม AI</button><p class="muted" style="margin:6px 0 0">คัดลอกเฉพาะตัวเลขสรุป ไม่มีชื่อหุ้น นำไปวางใน AI ที่คุณใช้อยู่ได้เอง สมุดนี้ไม่ได้ส่งข้อมูลไปที่ใด</p>`;
+  }
+  $('sum').innerHTML=h;
+  if($('demo'))$('demo').onclick=demo;
+  if($('copyAI'))$('copyAI').onclick=()=>copyAI(s);
+  renderList();
+}
+
+function renderList(){
+  const L=$('list');
+  if(!trades.length){L.innerHTML='<p class="muted" style="margin:0">ยังไม่มีรายการ</p>';return}
+  const arr=trades.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id.localeCompare(a.id));
+  L.innerHTML=arr.map(t=>{const r=rOf(t),rp=riskPct(t);
+    return`<div class="tr" data-id="${t.id}"><div class="top"><span class="nm">${esc(t.name)}${t.exit==null?'<span class="tag open">ยังถือ</span>':''}${rp>MAXRISK+0.05?'<span class="tag over">เสี่ยง '+fmt(rp,1)+'%</span>':''}</span>
+      <span class="r ${r>0?'pos':r<0?'neg':''}">${r==null?'':fR(r)}</span></div>
+      <div class="meta">${esc(t.date||'')} · เข้า ${fmt(t.entry)} · ตัด ${fmt(t.stop)} · ${t.qty.toLocaleString('th-TH')} หุ้น · 1R = ${fmt(riskB(t),0)} บาท${t.exit!=null?' · ออก '+fmt(t.exit):''}</div>
+      <div class="meta">${esc(t.emo)} · ${t.plan==1?'ทำตามแผน':'ไม่ได้ทำตามแผน'}${t.note?' · '+esc(t.note):''}</div>
+      <div class="acts">${t.exit==null?'<button class="close" data-a="close">ปิดไม้</button>':''}<button data-a="del">ลบ</button></div></div>`}).join('');
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.tr'),id=box.dataset.id,t=trades.find(x=>x.id===id);if(!t)return;
+  if(b.dataset.a==='del'){if(confirm(`ลบไม้ ${t.name} ใช่ไหม ลบแล้วกู้คืนไม่ได้`)){trades=trades.filter(x=>x.id!==id);if(!trades.length)isSample=false;save();render()}}
+  else if(b.dataset.a==='close'){if(box.querySelector('.closebox'))return;const d=document.createElement('div');d.className='closebox';
+    d.innerHTML='<input type="number" inputmode="decimal" min="0" step="any" placeholder="ราคาออก" aria-label="ราคาออก"><button>ยืนยัน</button>';box.appendChild(d);d.querySelector('input').focus();
+    d.querySelector('button').onclick=()=>{const v=parseFloat(d.querySelector('input').value);if(!(v>0))return toast('ใส่ราคาออก');t.exit=v;save();render();toast('ปิดไม้แล้ว '+fR(rOf(t)))}}};
+
+function copyAI(s){
+  const lines=[`ฉันจดบันทึกการเทรดหุ้นของตัวเอง (ฝั่งซื้ออย่างเดียว) อยากให้ช่วยวิเคราะห์พฤติกรรมและนิสัยการเทรดจากตัวเลขสรุปนี้ บอกจุดที่ควรปรับ 3 ข้อแบบปฏิบัติได้จริง`,
+    `ขอไม่ให้แนะนำหุ้นตัวใด ไม่ต้องคาดการณ์ตลาด และไม่ต้องบอกให้ซื้อหรือขายอะไร เน้นเรื่องวินัย การคุมความเสี่ยง และอารมณ์`,'',
+    `- ไม้ที่ปิดแล้ว: ${s.n} ไม้ (ยังถืออยู่ ${s.open})`,`- Win Rate: ${fmt(s.wr,1)}%`,`- ผลรวม: ${fR(s.total)} · Expectancy: ${fR(s.exp)} ต่อไม้`,
+    `- ไม้ที่ชนะเฉลี่ย ${fR(s.aw)} · ไม้ที่แพ้เฉลี่ย ${fR(s.al)}`,`- แพ้ติดกันมากสุด: ${s.maxS} ไม้`,
+    `- ไม้ที่ขาดทุนเกิน 1R (ไม่ได้ตัดตามแผน): ${s.big.length} ไม้`,`- ไม้ที่เสี่ยงเกิน 0.5% ของพอร์ต: ${s.over.length} ไม้`,
+    `- ทำตามแผน: ${s.pY.length} ไม้ เฉลี่ย ${fR(avg(s.pY))} · ไม่ได้ทำตามแผน: ${s.pN.length} ไม้ เฉลี่ย ${fR(avg(s.pN))}`,
+    `- อารมณ์ตอนเข้าเทรด กับผลเฉลี่ย: `+s.byEmo.map(x=>`${x.e} ${x.n} ไม้ ${fR(x.avg)}`).join(', '),'',
+    `(R = กำไรหรือขาดทุนเป็นบาท ÷ เงินที่ตั้งใจเสี่ยงในไม้นั้น)`];
+  const txt=lines.join('\n');
+  const done=()=>toast('คัดลอกแล้ว นำไปวางใน AI ที่คุณใช้ได้เลย');
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done));else fallback(txt,done);
+}
+function fallback(txt,done){const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  try{document.execCommand('copy');done()}catch(e){toast('คัดลอกไม่ได้ในเบราว์เซอร์นี้')}a.remove()}
+
+/* sample data: ตัวเลขสมมติ ชื่อหุ้นสมมติ */
+function demo(){
+  const port=100000,P=[ // [name, entry, stop, exit, emo, plan]
+   ['หุ้น A',10,9.5,11.6,'สงบ',1],['หุ้น B',24,22.8,22.8,'สงบ',1],['หุ้น C',5.2,4.9,4.6,'อยากเอาคืน',0],['หุ้น D',15,14.2,16.4,'มั่นใจ',1],
+   ['หุ้น E',8,7.6,7.6,'กลัวตกรถ',0],['หุ้น F',32,30.5,35.8,'สงบ',1],['หุ้น G',12.4,11.8,11.1,'กลัวตกรถ',0],['หุ้น H',6.5,6.2,6.2,'ตื่นเต้น',1],
+   ['หุ้น I',18,17.1,20.2,'สงบ',1],['หุ้น J',9.6,9.1,8.9,'อยากเอาคืน',0],['หุ้น K',44,42,42,'มั่นใจ',1],['หุ้น L',7.2,6.85,7.9,'สงบ',1],
+   ['หุ้น M',13,12.3,12.3,'ตื่นเต้น',1],['หุ้น N',21,19.9,24.4,'สงบ',1]];
+  const d0=new Date();trades=P.map((p,i)=>{const d=new Date(d0-(P.length-i)*3*864e5),per=p[1]-p[2],q=Math.max(100,Math.floor(port*0.005/per/100)*100);
+    return{id:'s'+i,sample:1,date:d.toISOString().slice(0,10),name:p[0],entry:p[1],stop:p[2],qty:q,exit:p[3],emo:p[4],plan:p[5],note:'',port}});
+  trades.push({id:'s99',sample:1,date:d0.toISOString().slice(0,10),name:'หุ้น O',entry:16,stop:15.2,qty:600,exit:null,emo:'สงบ',plan:1,note:'',port});
+  isSample=true;save();render();toast('ใส่ข้อมูลตัวอย่างแล้ว ตัวเลขสมมติทั้งหมด');
+}
+
+/* backup */
+$('exp').onclick=()=>{if(!trades.length)return toast('ยังไม่มีข้อมูลให้สำรอง');
+  const b=new Blob([JSON.stringify({app:'zyo-journal',v:1,sets,trades},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='zyo-journal-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('imp').onclick=()=>$('impFile').click();
+$('impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);
+  if(!o||o.app!=='zyo-journal'||!Array.isArray(o.trades))throw 0;
+  const ok=o.trades.filter(t=>t&&typeof t.id==='string'&&t.entry>0&&t.stop>0&&t.qty>0&&t.stop<t.entry).map(t=>({id:t.id,sample:t.sample?1:0,date:String(t.date||'').slice(0,10),name:String(t.name||'').slice(0,20),entry:+t.entry,stop:+t.stop,qty:+t.qty,exit:t.exit>0?+t.exit:null,emo:EMO.includes(t.emo)?t.emo:'สงบ',plan:t.plan==0?0:1,note:String(t.note||'').slice(0,300),port:t.port>0?+t.port:null}));
+  if(trades.length&&!isSample&&!confirm(`นำเข้า ${ok.length} ไม้ แทนข้อมูลเดิม ${trades.length} ไม้ ใช่ไหม`))return;
+  trades=ok;isSample=ok.length>0&&ok.every(t=>t.sample);if(o.sets){sets=Object.assign(sets,o.sets);if(sets.risk>MAXRISK)sets.risk=MAXRISK;store.set(SKEY,JSON.stringify(sets));$('sPort').value=sets.port;$('sRisk').value=sets.risk}
+  save();calc();render();toast('นำเข้าแล้ว '+ok.length+' ไม้')}catch(err){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดบันทึก')}finally{e.target.value=''}};r.readAsText(f)};
+$('wipe').onclick=()=>{if(!trades.length)return toast('ไม่มีข้อมูลให้ลบ');if(confirm(`ลบข้อมูลทั้งหมด ${trades.length} ไม้ ใช่ไหม ลบแล้วกู้คืนไม่ได้ (ถ้ายังไม่ได้สำรองข้อมูล ให้กดยกเลิกก่อน)`)){trades=[];isSample=false;save();render()}};
+
+const gate=$('gate');
+if(store.get(AKEY)!=='1')gate.classList.add('on');
+$('acc').onclick=()=>{store.set(AKEY,'1');gate.classList.remove('on')};
+calc();render();
+</script>
+</body>
+</html>
